@@ -1,12 +1,12 @@
 # LINE への通知設定(VM 側)
 
 ## 概要
-auto-trading-support-tools は LINE で通知を受け取るように作られています。  
-LINE へのメッセージ送信には LINE の WebAPI へアクセスするためのトークンと、送信先である自分の LINEユーザーIDが必要です。
+auto-trading-support-tools は管理者(あなた)が LINE で通知を受け取る想定で作られています。  
+LINE へのメッセージ送信には LINE の WebAPI へアクセスするためのトークンと、送信先であるあなたの LINEユーザーIDが必要です。
 それらの情報は取得済という前提で、ここではその情報をどの様に auto-trading-support-tools に設定するのかを説明します。
 
 ## 準備
-* [こちら](create_line_channel.md)を参考に準備を済ませておく
+*  「[LINE への通知設定(LINE 側)](create_line_channel.md)」を参考に準備を済ませておく
    * LINE Developers でLINEボットを作成し、そのボットとフレンドになっておく
    * そのボット用の API アクセストークンを発行しておく
    * 通知先である自分のLINEユーザーIDを調べておく
@@ -15,41 +15,47 @@ LINE へのメッセージ送信には LINE の WebAPI へアクセスするた�
 
 ## 手順
 
-LINE の Messaging API へのアクセストークンを設定する。  
-VMインスタンスにSSHログインしたターミナルで以下を実行してアクセストークンを設定ファイルへ書き込む。
+VMインスタンスにSSHログインしたターミナルで以下を実行する。
 ```
-$ cat > ~/auto-trading-support-tools/.line_token
-```
-続けてアクセストークンをコピー＆ペーストして、エンターキーを押して、「Ctrl + c」
-
-
-LINE の通知先である自分のユーザーIDを設定する。  
-ターミナルで以下を実行してユーザーIDを設定ファイルへ書き込む。
-```
-$ cat > ~/auto-trading-support-tools/.line_recipients
-```
-続けてユーザーIDをコピー＆ペーストして、エンターキーを押して、「Ctrl + c」
-
-
-<img src="./images/remote19.png" width="480px" />  
-
-ターミナル画面は↑こうなっているはず
-
-
-以下のコマンドでファイルの中身を表示できるので、正しく書き込まれているか確認する。
-```
-$ cat ~/auto-trading-support-tools/.line_token
-$ cat ~/auto-trading-support-tools/.line_recipients
+$ ~/auto-trading-support-tools/setup_line.sh
 ```
 
-* 空っぽだったり、正しく書き込まれていない場合は書き込み手順を再度実行する
-
-自分の LINE へメッセージが届くことを確認する。  
-ターミナルで以下を実行する
+↓この様に表示されるので トークンを入力してエンターキーを押下する。
 ```
-$ echo hello | ~/auto-trading-support-tools/send_to_line.sh
+LINE トークンを入力してください。172文字の文字列です。例：n3DganilkwSjpi....
+
+>
+```
+
+続けて↓このようように表示されるので ユーザーID を入力してエンターキーを押下する。
+```
+LINE ユーザーIDを入力してください。 33文字の文字列です。例: Ucc4ba77b......
+
+>
+```
+
+↓この様に表示されるので トークンを入力してエンターキーを押下する。
+```
+LINE トークンを入力してください。172文字の文字列です。例：n3DganilkwSjpi....
+
+>
 ```
 
 
-ほぼリアルタイムで以下のように LINE メッセージが届く  
+↓この様に聞かれるので「y」と入力してエンターキーを押下する。
+```
+LINE通知の設定が完了しました。テストメッセージを送信しますか？[Y/n]
+
+>
+```
+
+
+ほぼリアルタイムで以下のように LINE にメッセージが届く  
 <img src="./images/remote20.png" width="320px" />  
+
+
+ターミナル画面は↓こうなっているはず
+<img src="./images/remote28.png" width="480px" />  
+
+## 次のステップ
+* [再起動やMT4/5の監視を設定](setup_monitoring)

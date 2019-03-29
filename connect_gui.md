@@ -1,0 +1,55 @@
+# VMインスタンスの GUI にリモート接続
+
+## 概要
+手元のPCからVMインスタンスのGUI画面に接続して操作します。
+
+## 手順
+
+### VMインスタンスへSSHログイン
+[必要なもののインストールとMT4インストーラの起動まで](install_misc) が終わっている前提です。
+
+ターミナルでVMインスタンスへSSHログイン
+```
+$ gcloud compute ssh --ssh-flag="-L5901:localhost:5901" <ユーザー名>@tradevm ← これはローカルマシンで実行
+```
+
+
+以下を実行してGUIが起動していることを確認する。
+```
+$ ps -C Xvnc4
+
+↓ 実行結果。Xvnc4 がこのように一覧に表示されていればOK
+  PID TTY          TIME CMD
+  848 ?        00:00:00 Xvnc4
+```
+
+
+この段階でVMインスタンスのGUIに接続できるようになっています。↑のSSH接続がキープしている間は接続可能です。通信経路は暗号化されるので安全です。
+
+
+### ローカルマシンからリモート接続ソフトでVMへ接続
+
+Mac なら画面右上の「虫めがねアイコン」→「画面共有.app」と入力し画面共有を起動。  
+<img src="./images/remote1.png" width="480px">  
+
+* もしくは Mac の Fainder のメニューバーから 「移動」 → 「サーバーへ接続」 で、 `vnc://localhost:5901` と入力する
+* もしくは [VNC Viewer](https://www.realvnc.com/en/connect/download/viewer/)をインストールしてそれを起動
+    * VNCViewer は Mac 以外版もある
+
+
+接続先に `localhost:5901` と入力して、「接続」をクリック  
+<img src="./images/remote2.png" width="480px">
+
+
+パスワードに vncserver に設定したパスワード入力して、「接続」をクリック  
+<img src="./images/remote3.png" width="480px">
+
+
+接続がうまくいけばこのようにVMインスタンスの画面が表示される。  
+<img src="./images/remote27.png" width="480px">
+
+今回は「[必要なもののインストールとMT4インストーラの起動まで](install_misc)」の手順で起動されたMT4のインストーラが表示されている。
+
+
+## 次のステップ
+* [MetaTrader をインストール・設定](install_mt)

@@ -2,19 +2,19 @@
 
 ## 概要
 
-まっさらな Google Compute Engine(GCP) の VMインスタンスに、自動売買ソフト MetaTrader4/5 を動作させるのに必要なパッケージをインストールして設定を行います。
+まっさらな Google Compute Engine(GCP) の VMインスタンスに、自動売買ソフト MetaTrader4/5 (以下 MT4/5) を動かすのに必要なパッケージをインストールします。
 
 ### この手順でインストール・設定されるもの
 
 * 既存パッケージの最新化
 * swap 領域の作成
+    * マシンのメモリが少なくても動くように
 * vncserver + wm2
-  * 要するに最小構成のGUI
+    * 要するに最小構成のGUI
 * wine
-  * Linux 上で Windows 用アプリを動かすソフト
-
-
-※ 注意： MT4/5本体は GUI で操作しながらインストールしなければならないため手動でインストールする必要が有ります
+    * Linux 上で Windows 用アプリを動かすソフト
+* MetaTrader4 のインストーラーの起動
+    * MT4 のインストールは GUI での操作が必要なためインストーラ起動後は手動で進めなければなりません
 
 ## 手順
 
@@ -30,24 +30,42 @@ $ sudo apt install -y unzip
 auto-trading-support-tools をダウンロード＆展開
 
 ```
-$ wget https://github.com/terukusu/auto-trading-support-tools/archive/v1.1.zip
-$ unzip v1.1.zip
-$ mv auto-trading-support-tools-1.1 auto-trading-support-tools
+$ wget https://github.com/terukusu/auto-trading-support-tools/archive/v1.2.zip
+$ unzip v1.2.zip
+$ mv auto-trading-support-tools-1.2 auto-trading-support-tools
 ```
 
 
 MetaTraderに必要なものをインストール
 
 ```
-$ sudo -E ~/auto-trading-support-tools/install_required_for_mt.sh
-.....
-$ exit ← 言語設定を反映させるために一度切断
+$ ~/auto-trading-support-tools/install_required_for_mt.sh
 ```
 
-* 途中でタイムゾーンを聞かれるので 「Asia」 → 「Tokyo」 と選択する
-* このスクリプトは swap領域の作成と、日本語設定と、環境変数の設定も行います
-    * このスクリプトが自動的に変更を加えるファイル
-        * ~/.bash_profile
-            * 必要な環境変数追加
-        * root の crontab
-            * 念の為の起動時の /var/run/sshd の作成を設定(sshdの起動に必要)
+* 途中でタイムゾーンを聞かれるので 「(6)Asia」 → 「(79)Tokyo」 と選択する
+
+
+↓ この表示になったら「exit」コマンドで一旦切断する。日本語表示等の設定を反映させるために。
+```
+=====================================================
+Now MetaTrader4 installer is running on VNC(GUI) !!
+=====================================================
+$ exit ← これを打ち込んで一旦切断する。
+```
+
+
+## 参考
+
+### このツールが自動的に更新するファイル
+
+* ~/.bash_profile
+* root ユーザー の crontab
+* /etc/systemd/system/vncserver@:1.Service
+    * Ubuntu16, 18 等の systemd 使用環境の場合
+* /etc/init.d/system/vncserver
+    * Ubuntu14 等の upstart 使用環境の場合
+
+
+
+## 次のステップ
+* [VMインスタンスの GUI にリモート接続](connect_gui)

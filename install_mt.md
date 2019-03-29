@@ -1,22 +1,26 @@
 # MetaTrader をインストール・設定
 
 ## 概要
-自動売買に使用する MetaTrader というソフトをインストールして、自動売買に最適な設定を行います。  
-MetaTrader には 4 と 5 が有りますが、ここではまだ大勢を占めている MetaTrader4 をインストールします。  
-(MetaTrader4 は開発元からの配布が終わっているため、今後は急速に5へ移行が進むかもしれませんが。)
+自動売買に使用する MetaTrader (以下 MT) というソフトをインストールして、自動売買に最適な設定を行います。
+
+
+MetaTrader には 4 と 5 が有りますが、ここではまだ大勢を占めている MT4 をインストールします。(MT5が使いたい方は文末の「参考」をどうぞ)
+
+※ MetaTrader4 は開発元からの配布が終わっているため、今後は急速に5へ移行が進むかもしれませんが。
 
 
 ## 手順
-### MetaTrader をインストール
-VMインスタンスへSSHログインしたターミナル上で以下を実行
-```
-$ wget 'https://download.mql5.com/cdn/web/land.prime.ltd/mt4/landfx4setup.exe'
-$ wine landfx4setup.exe
-```
+
+### MetaTrader をインストールする
+「[VMインスタンスの GUI にリモート接続](connect_gui)」
+ までが終わっている前提です。
+
+
+
+このような画面が表示されている
 <img src="./images/remote9.png" width="480px">  
 
-* MetaTrader の開発元が MetaTrader4 の配布をやめているためFXブローカー(LandFX)からダウンロードしています
-* 他の任意のFXブローカーの口座を扱えるので問題ありせん
+* MetaTrader の開発元が MetaTrader4 の配布をやめているためFXブローカー(LandFX)からダウンロードしたものですが、他の任意のFXブローカーの口座を扱えるので問題ありせん
 
 
 「次へ」や「完了」をクリックして進めてインストールを完了する  
@@ -111,7 +115,27 @@ $ ~/auto-trading-support-tools/mtctl.sh start land-fx
 ```
 <img src="./images/remote17.png" width="480px" />  
 
-* こんなふうに余計なメッセージがスッキリ無くなっているかと思います
+こんなふうに余計なメッセージがスッキリ無くなっているかと思います
 
 
 これで可能な限り使用メモリを削減できている状態
+
+## 参考
+MT5 をインストールする手順
+
+VMインスタンスへSSHログインしたターミナル上で以下を実行
+```
+$ wget 'https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe'
+$ wine mt5setup.exe
+```
+<img src="./images/remote26.png" width="480px">  
+
+
+「次へ」や「完了」をクリックして進めてインストールを完了する  
+<img src="./images/remote10.png" width="480px" />  
+
+* インストールダイアログが消えたあとしばらくすると自動的にMetaTraderが立ち上がり、このような画面になります
+
+
+## 次のステップ
+* [LINE への通知設定(LINE 側)](create_line_channel)

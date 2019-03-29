@@ -1,7 +1,9 @@
 # VMインスタンス作成
+
 ## 概要
 Ubuntu14〜18 あたりの Ubuntu の VPS ならばなんでもOK.  
 ですがここでは例として、試しやすい Google Cloud Platform (GCP) に Ubuntu18.04 Minimal の無料VMインスタンスを作成します。
+
 
 ## 前提
 * Google Cloud Platform (GCP) へのの登録(無料)は完了している
@@ -9,6 +11,7 @@ Ubuntu14〜18 あたりの Ubuntu の VPS ならばなんでもOK.
         * 無料枠を利用するだけでも課金の設定が必要
 * [gcloud コマンド](https://cloud.google.com/sdk/downloads?hl=JA)がインストール済み
 * gcloud コマンドが認証済で、使用するGCPプロジェクトがデフォルトプロジェクトになっている
+
 
 ## VM 作成
 
@@ -32,3 +35,7 @@ $ gcloud compute ssh <任意のユーザー名>@tradevm
 
 * 任意のユーザー名のところは英数字で。今後も同じものを使うのであまり投げやりな名前にしないように  
 * 初回の場合はここでSSHの暗号化鍵の生成が行われるが、よしなに肯定的に進めればOK
+
+
+## 次のステップ
+* [自動売買に必要なものをインストール](install_misc)
