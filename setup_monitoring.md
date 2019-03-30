@@ -76,3 +76,7 @@ status=stopped, pid= -, name=land-fx
 
 10分毎に MetaTrader が動いているかチェックされるので、10分程度で  MetaTrader が動いていない旨の通知がLINEに届く  
 <img src="./images/remote29.png" width="280px">  
+
+
+## 次のステップ
+* [外側からの監視の設定](./setup_stackdriver)

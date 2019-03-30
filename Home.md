@@ -25,8 +25,9 @@ MetaTraderのクラッシュやサーバーの予期せぬ再起動を検知し�
     * VPSの再起動
     * MT4/5 のクラッシュ
 
-<img src="./images/mt4_on_linux_vps.png" width="480px"><br /> 
+<img src="./images/mt4_on_linux_vps.png" width="480px"><br />
 ↑ こうなる。そしてこの状態を保っていることを監視するためのもの。
+
 
 ## インストール・設定されるもの
 * 既存パッケージの最新化
@@ -49,6 +50,12 @@ MetaTraderのクラッシュやサーバーの予期せぬ再起動を検知し�
 1. [LINE への通知設定(LINE側)](./create_line_channel)
 1. [LINE への通知設定(VM側)](./setup_line)
 1. [再起動検知やMT4/5クラッシュ検知を設定](./setup_monitoring)
+
+
+### おまけ
+1. [外側からの監視の設定](./setup_stackdriver)
+    * サーバーそのものやネットワークのダウンを検知する
+
 
 ## 既にLinux + Wine + MetaTrader4/5 で自動売買をしている人向けの紹介
 
