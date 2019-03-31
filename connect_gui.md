@@ -16,11 +16,11 @@ $ gcloud compute ssh --ssh-flag="-L5901:localhost:5901" <ユーザー名>@tradev
 
 以下を実行してGUIが起動していることを確認する。
 ```
-$ ps -C Xvnc4
+$ ~/auto-trading-support-tools/vnc_status.sh
 
-↓ 実行結果。Xvnc4 がこのように一覧に表示されていればOK
-  PID TTY          TIME CMD
-  848 ?        00:00:00 Xvnc4
+↓ 実行結果。「DISPLAY :1」 がこのように一覧に表示されていればOK
+
+VNC Server is running at DISPLAY :1, pid=21696
 ```
 
 

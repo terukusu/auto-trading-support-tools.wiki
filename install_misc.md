@@ -30,9 +30,9 @@ $ sudo apt install -y unzip
 auto-trading-support-tools をダウンロード＆展開
 
 ```
-$ wget https://github.com/terukusu/auto-trading-support-tools/archive/v1.2.zip
-$ unzip v1.2.zip
-$ mv auto-trading-support-tools-1.2 auto-trading-support-tools
+$ wget https://github.com/terukusu/auto-trading-support-tools/archive/master.zip
+$ unzip master.zip
+$ mv auto-trading-support-tools-master auto-trading-support-tools
 ```
 
 
