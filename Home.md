@@ -53,7 +53,7 @@ MetaTraderのクラッシュやサーバーの予期せぬ再起動を検知し�
 
 1. [VMインスタンス作成](./create_vm_gce)
 1. [自動売買に必要なものをインストール](./install_misc)
-1. [VMインスタンスの GUI にリモート接続](./connect_guid)
+1. [VMインスタンスの GUI にリモート接続](./connect_gui)
 1. [MetaTrader をインストール・設定](./install_mt)
 1. [LINE への通知設定(LINE側)](./create_line_channel)
 1. [LINE への通知設定(VM側)](./setup_line)
