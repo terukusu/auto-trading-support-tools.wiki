@@ -19,7 +19,6 @@ $ gcloud compute ssh --ssh-flag="-L5901:localhost:5901" <ユーザー名>@tradev
 $ ~/auto-trading-support-tools/vnc_status.sh
 
 ↓ 実行結果。「DISPLAY :1」 がこのように一覧に表示されていればOK
-
 VNC Server is running at DISPLAY :1, pid=21696
 ```
 
