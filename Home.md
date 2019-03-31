@@ -61,7 +61,7 @@ MetaTraderのクラッシュやサーバーの予期せぬ再起動を検知し�
 
 
 を、一通り行っている作業動画がこちら↓  
-[<img src="./images/install_thumb.png" width="280px">](http://www.youtube.com/watch?v=hZAae5cX4QU)
+[<img src="./images/install_thumb.png" width="280px">](http://www.youtube.com/watch?v=h3-sCCXt8hY)
 
 ### おまけ
 1. [外側からの監視の設定](./setup_stackdriver)
