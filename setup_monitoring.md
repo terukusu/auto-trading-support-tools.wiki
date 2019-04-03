@@ -50,6 +50,8 @@ MAILTO=""
 
 ### 監視が機能しているか確認する
 
+#### 再起動検知を確認する
+
 再起動検知が機能しているかを確認するために再起動を行う。
 VMインスタンスへSSHログインしたターミナルから以下を実行
 ```
@@ -61,6 +63,7 @@ $ sudo reboot
 <img src="./images/remote24.png" width="280px">  
 
 
+#### MetaTrader のクラッシュ検知を確認する
 もういちどVMインスタンスへSSHログインしてターミナルから以下を実行
 ```
 $  ~/auto-trading-support-tools/mtctl.sh status land-fx
