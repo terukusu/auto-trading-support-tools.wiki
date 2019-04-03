@@ -56,14 +56,18 @@ $ exit ← これを打ち込んで一旦切断する。
 
 ## 参考
 
-### このツールが自動的に更新するファイル
+### このツールが自動的に更新するファイルやサービス
 
-* ~/.bash_profile
 * root ユーザー の crontab
-* /etc/systemd/system/vncserver@:1.Service
-    * Ubuntu16, 18 等の systemd 使用環境の場合
-* /etc/init.d/system/vncserver
-    * Ubuntu14 等の upstart 使用環境の場合
+* ~/.bash_profile
+* /etc/apt/apt.conf.d/20auto-upgrades
+* Ubuntu16, 18 等の systemd 使用環境の場合
+    * /etc/systemd/system/vncserver@:1.Service
+    * apt-daily.timer
+    * apt-daily-upgrade.timer
+* Ubuntu14 等の upstart 使用環境の場合
+    * /etc/init.d/system/vncserver
+    * /etc/cron.daily/apt
 
 
 

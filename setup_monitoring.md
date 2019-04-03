@@ -5,8 +5,13 @@
 * 意図しないサーバの再起動
 * MetaTrader のクラッシュ
 * サーバーやネットワークのダウン
+    * これについては「[外側からの監視の設定](./setup_stackdriver)」を参照
 
-※ サーバーやネットワークのダウンの関しについては「[外側からの監視の設定](./setup_stackdriver)」を参照
+
+加えて、以下の３つもここで設定します
+* 定時連絡。毎日サーバーから「可動OK!」とLINEを送ってもらう
+* セキュリティアップデートやソフトウェアアップデートが利用可能になったらLINEに通知
+* 再起動時に自動的にMT4/5を起動
 
 
 ## 手順
@@ -19,7 +24,9 @@ $ crontab < ~/auto-trading-support-tools/crontab.txt
 この設定をすると以下の定期的なチェックがスケジュールされます
 * 1分毎に再起動したかどうかを確認
 * 10分毎に MetaTrader がクラッシュしていないかどうかを確認
-* ついでに **MetaTrader の自動起動** の設定もされる :-)
+* 毎朝9時に「サーバー可動OK！」という定時LINE通知
+* 毎朝9時に更新可能なパッケージが有るか確認
+* VMインスタンスの再起動時に MetaTrader を自動起動
 
 
 正しく設定されたかを確認  
@@ -33,10 +40,11 @@ $ crontab -l
 MAILTO=""
 
 # start MetaTrader automatically at boot
-@reboot $HOME/auto-trading-support-tools/mtctl.sh start  land-fx
+@reboot $HOME/auto-trading-support-tools/mtctl.sh start land-fx
 
-* * * * * $HOME/auto-trading-support-tools/check_reboot.sh
+0 9 * * * $HOME/auto-trading-support-tools/check_daily.sh
 */10 * * * * $HOME/auto-trading-support-tools/check_process.sh land-fx
+* * * * * $HOME/auto-trading-support-tools/check_reboot.sh
 ```
 
 
