@@ -42,8 +42,6 @@ MetaTraderに必要なものをインストール
 $ ~/auto-trading-support-tools/install_required_for_mt.sh
 ```
 
-* 途中でタイムゾーンを聞かれるので 「(6)Asia」 → 「(79)Tokyo」 と選択する
-
 
 ↓ この表示になったら「exit」コマンドで一旦切断する。日本語表示等の設定を反映させるために。
 ```
