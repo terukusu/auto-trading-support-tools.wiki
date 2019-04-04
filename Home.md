@@ -3,7 +3,7 @@
 とくに複数の MT4/5 を扱う手間を軽減するためのものです。  
 
 このツール群の外側も含めた全体構成  
-![Auto-Trading-Support-Tools 概要](./images/atst_outline.png)
+<img src="./images/atst_outline.png" width="640px">  
 
 
 自動売買において、最も最悪の事態は「決済されないこと」です。
@@ -73,7 +73,7 @@ MetaTraderのクラッシュやサーバーの予期せぬ再起動を検知し�
 [<img src="./images/install_thumb.png" width="280px">](http://www.youtube.com/watch?v=h3-sCCXt8hY)
 
 ### おまけ
-* [外側からの監視の設定](./setup_stackdriver)
+* [Stackdriver で外側からの監視](./setup_stackdriver)
     * サーバーそのものやネットワークのダウンを検知する
     * 全体構成図では LINE 通知になっていますが、まずは手順が簡単なメール通知の設定手順です
 
