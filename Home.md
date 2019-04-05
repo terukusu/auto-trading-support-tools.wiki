@@ -64,7 +64,7 @@ MetaTraderのクラッシュやサーバーの予期せぬ再起動を検知し�
 1. [自動売買に必要なものをインストール](./install_misc)
 1. [VMインスタンスの GUI にリモート接続](./connect_gui)
 1. [MetaTrader をインストール・設定](./install_mt)
-1. [LINE への通知設定(LINE側)](./create_line_channel)
+1. [LINE への通知設定(LINE側)](./create_line_token)
 1. [LINE への通知設定(VM側)](./setup_line)
 1. [再起動検知やMT4/5クラッシュ検知を設定](./setup_monitoring)
 

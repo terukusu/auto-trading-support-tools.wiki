@@ -138,4 +138,4 @@ $ wine mt5setup.exe
 
 
 ## 次のステップ
-* [LINE への通知設定(LINE 側)](create_line_channel)
+* [LINE への通知設定(LINE 側)](create_line_token)
