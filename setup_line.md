@@ -6,7 +6,7 @@ LINE への通知には LINE Notify という機能を利用します(無料)。
 ここでは取得したトークンをどの様に auto-trading-support-tools に設定するのかを説明します。
 
 ## 準備
-*  「[LINE への通知設定(LINE 側)](create_line_token.md)」を参考にトークンを発行しておく
+*  「[LINE への通知設定(LINE 側)](create_line_token)」を参考にトークンを発行しておく
 
 
 ## 手順
