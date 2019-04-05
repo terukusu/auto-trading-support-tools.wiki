@@ -14,7 +14,7 @@ LINE Notify のWebサイトにログインするためにはメールアドレ�
 
 
 ### アクセストークンを発行する
-1. [LINE Notify の Webサイト](https://notify-bot.line.me/ja/) を開いてメールアドレスとパスワードでログインする
+1. [LINE Notify の Webサイト](https://notify-bot.line.me/ja/) を開いて、画面右上の「ログイン」からメールアドレスとパスワードでログインする
 
 
 2. マイページを開く  
