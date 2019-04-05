@@ -25,7 +25,7 @@ LINE Notify のWebサイトにログインするためには、LINE に設定し
 <img src="./images/line_notify_2.png" width="280px" />  
 
 
-4. トークン名はわかりやすい適当な名前、送信先は 1:1 でOK
+4. トークン名はわかりやすい適当な名前、送信先は 1:1 でOK  
 <img src="./images/line_notify_3.png" width="280px" />  
 
 
