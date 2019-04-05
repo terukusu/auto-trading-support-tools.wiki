@@ -18,7 +18,7 @@
 ### 定期的に確認を行う設定をする  
 VMインスタンスへSSHログインしたターミナルから以下を実行
 ```
-$ crontab < ~/auto-trading-support-tools/crontab.txt
+$ crontab < ~/auto-trading-support-tools/templates/crontab.txt
 ```
 
 この設定をすると以下の定期的なチェックがスケジュールされます
