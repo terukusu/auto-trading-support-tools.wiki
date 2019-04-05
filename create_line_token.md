@@ -10,7 +10,7 @@ LINE への通知には LINE Notify という機能を利用します(無料)。
 LINE Notify のWebサイトにログインするためには、LINE に設定しているメールアドレスとパスワードが必要です。
 
 
-まだ設定していない場合は、基本的には [LINE Notify の 公式サイトに有るヘルプ](https://help2.line.me/line_notify/web/pc?lang=ja&contentId=20003059) の通りに設定すればOK。
+まだ設定していない場合は、[LINE Notify の 公式サイトに有るヘルプ](https://help2.line.me/line_notify/web/pc?lang=ja&contentId=20003059) の通りに設定すればOK。
 
 
 ### アクセストークンを発行する
