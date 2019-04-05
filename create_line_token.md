@@ -20,11 +20,14 @@ LINE Notify のWebサイトにログインするためにはメールアドレ�
 2. マイページを開く  
 <img src="./images/line_notify_1.png" width="380px" />  
 
+
 3. トークンを発行する  
 <img src="./images/line_notify_2.png" width="280px" />  
 
+
 4. トークン名はわかりやすい適当な名前、送信先は 1:1 でOK
 <img src="./images/line_notify_3.png" width="280px" />  
+
 
 5. 発行したトークンは二度と表示されないのでメモ帳などにコピペしておくこと  
 <img src="./images/line_notify_4.png" width="280px" />  
