@@ -18,7 +18,7 @@
 ### 定期的に確認を行う設定をする  
 VMインスタンスへSSHログインしたターミナルから以下を実行
 ```
-$ crontab < ~/auto-trading-support-tools/templates/crontab.txt
+$ ~/auto-trading-support-tools-master/setup_cron.sh
 ```
 
 この設定をすると以下の定期的なチェックがスケジュールされます
@@ -38,13 +38,15 @@ $ crontab -l
 ↓この様に表示されればOK
 ```
 MAILTO=""
+ATST_HOME="/path/to/the/atst_home" ← ここは大抵 /home/<ユーザー名>/auto-trading..... となっているはず
 
 # start MetaTrader automatically at boot
-@reboot $HOME/auto-trading-support-tools/mtctl.sh start land-fx
+@reboot "$ATST_HOME/mtctl.sh" start "land-fx"
 
-0 9 * * * $HOME/auto-trading-support-tools/check_daily.sh
-*/10 * * * * $HOME/auto-trading-support-tools/check_process.sh land-fx
-* * * * * $HOME/auto-trading-support-tools/check_reboot.sh
+0 9 * * * "$ATST_HOME/check_daily.sh"
+*/10 * * * * "$ATST_HOME/check_process.sh" "land-fx"
+* * * * * "$ATST_HOME/check_order.sh" "land-fx"
+* * * * * "$ATST_HOME/check_reboot.sh"
 ```
 
 
@@ -66,7 +68,7 @@ $ sudo reboot
 #### MetaTrader のクラッシュ検知を確認する
 もういちどVMインスタンスへSSHログインしてターミナルから以下を実行
 ```
-$  ~/auto-trading-support-tools/mtctl.sh status land-fx
+$  ~/auto-trading-support-tools-master/mtctl.sh status land-fx
 ```
 ↓ 実行結果。今はMetaTraderが動いているはずなので、このように一覧に表示されるはず。
 ```
@@ -75,13 +77,13 @@ status=running, pid=1257, name=land-fx
 
 以下を実行して MetaTrader を終了する。
 ```
-~/auto-trading-support-tools/mtctl.sh stop land-fx
+~/auto-trading-support-tools-master/mtctl.sh stop land-fx
 ```
 
 
 MetaTrader が終了していることを確認する。
 ```
-~/auto-trading-support-tools/mtctl.sh status land-fx
+~/auto-trading-support-tools-master/mtctl.sh status land-fx
 ```
 ↓ 実行結果。status=stopped となり終了していることを確認する。
 ```

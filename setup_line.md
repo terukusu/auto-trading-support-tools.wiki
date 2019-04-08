@@ -13,7 +13,7 @@ LINE への通知には LINE Notify という機能を利用します(無料)。
 
 VMインスタンスにSSHログインしたターミナルで以下を実行する。
 ```
-$ ~/auto-trading-support-tools/setup_line.sh
+$ ~/auto-trading-support-tools-master/setup_line.sh
 ```
 
 ↓この様に表示されるので トークンを入力してエンターキーを押下する。

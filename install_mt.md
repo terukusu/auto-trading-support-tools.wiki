@@ -100,7 +100,7 @@ GUIに接続するとこのような画面が表示されています
 
 6. SSHログインしているターミナルから以下を実行
 ```
-$ ~/auto-trading-support-tools/minimize_mt.sh
+$ ~/auto-trading-support-tools-master/minimize_mt.sh
 ```
 <img src="./images/remote16.png" width="480px" />  
 
@@ -111,7 +111,7 @@ $ ~/auto-trading-support-tools/minimize_mt.sh
 
 7. SSHログインしているターミナルから以下を実行して MetaTrader を起動
 ```
-$ ~/auto-trading-support-tools/mtctl.sh start land-fx
+$ ~/auto-trading-support-tools-master/mtctl.sh start land-fx
 ```
 <img src="./images/remote17.png" width="480px" />  
 

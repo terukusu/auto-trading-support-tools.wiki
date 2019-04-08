@@ -32,14 +32,13 @@ auto-trading-support-tools をダウンロード＆展開
 ```
 $ wget https://github.com/terukusu/auto-trading-support-tools/archive/master.zip
 $ unzip master.zip
-$ mv auto-trading-support-tools-master auto-trading-support-tools
 ```
 
 
 MetaTraderに必要なものをインストール
 
 ```
-$ ~/auto-trading-support-tools/install_required_for_mt.sh
+$ ~/auto-trading-support-tools-master/install_required_for_mt.sh
 ```
 
 
