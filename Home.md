@@ -68,7 +68,7 @@ MetaTraderのクラッシュやサーバーの予期せぬ再起動を検知し�
 1. [LINE への通知設定(LINE側)](./create_line_token)
 1. [LINE への通知設定(VM側)](./setup_line)
 1. [再起動検知やMT4/5クラッシュ検知を設定](./setup_monitoring)
-1. [ポジション新規／決済、価格、スプレッド、Pingの異常検知を設定](./setup_monitoring)
+1. [ポジション新規／決済、価格、スプレッド、Pingの異常検知を設定](./setup_monitoring2)
 
 
 を、一通り行っている作業動画がこちら↓  
