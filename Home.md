@@ -1,5 +1,5 @@
 # Auto Trading Support Tools
-このツール群は Linux + Wine + MetaTrader4/5 の自動売買サーバーの構築と監視をサポートするツール群です。
+このツール群は Linux + Wine + MetaTrader4/5 で構成する自動売買サーバーの構築と監視をサポートするツール群です。
 とくに複数の MT4/5 を扱う手間を軽減するためのものです。  
 
 このツール群の外側も含めた全体構成  
