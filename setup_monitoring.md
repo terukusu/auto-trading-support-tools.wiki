@@ -47,8 +47,8 @@ ATST_HOME="/path/to/the/atst_home" ← ここは大抵 /home/<ユーザー名>/a
 0 9 * * * "$ATST_HOME/check_daily.sh"
 * * * * * "$ATST_HOME/check_reboot.sh"
 
-30 6 * * * "$ATST_HOME/truncate_monitoring.sh land-fx
-30 8 * * * "$ATST_HOME/image_report.sh        land-fx
+30 6 * * * "$ATST_HOME/truncate_monitoring.sh" land-fx
+30 8 * * * "$ATST_HOME/image_report.sh"        land-fx
 *  * * * * "$ATST_HOME/check_monitoring.sh"   land-fx
 *  * * * * "$ATST_HOME/check_order.sh"        land-fx
 *  * * * * "$ATST_HOME/check_process.sh"      land-fx
