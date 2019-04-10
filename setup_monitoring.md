@@ -2,9 +2,9 @@
 
 ## 概要
 自動売買で監視しして検知しなければならないことは、何をおいても以下の ３つ。ここではそのうち最初の２つの検知を設定します。
-* 意図しないサーバの再起動
+* 意図しないVMインスタンスの再起動
 * MetaTrader のクラッシュ
-* サーバーやネットワークのダウン
+* VMインスタンスやネットワークのダウン
     * これについては「[外側からの監視の設定](./setup_stackdriver)」を参照
 
 
@@ -24,6 +24,7 @@ $ ~/auto-trading-support-tools-master/setup_cron.sh
 この設定をすると以下の定期的なチェックがスケジュールされます
 * 1分毎に再起動したかどうかを確認
 * 10分毎に MetaTrader がクラッシュしていないかどうかを確認
+* 毎朝8時半にデスクトップ等のVMインスタンスの様子を画像で通知
 * 毎朝9時に「サーバー可動OK！」という定時LINE通知
 * 毎朝9時に更新可能なパッケージが有るか確認
 * VMインスタンスの再起動時に MetaTrader を自動起動
@@ -40,13 +41,20 @@ $ crontab -l
 MAILTO=""
 ATST_HOME="/path/to/the/atst_home" ← ここは大抵 /home/<ユーザー名>/auto-trading..... となっているはず
 
-# start MetaTrader automatically at boot
-@reboot "$ATST_HOME/mtctl.sh" start "land-fx"
+# start MetaTrader automatically at boot time
+@reboot   "$ATST_HOME/mtctl.sh" start         land-fx
 
 0 9 * * * "$ATST_HOME/check_daily.sh"
-*/10 * * * * "$ATST_HOME/check_process.sh" "land-fx"
-* * * * * "$ATST_HOME/check_order.sh" "land-fx"
 * * * * * "$ATST_HOME/check_reboot.sh"
+
+30 6 * * * "$ATST_HOME/truncate_monitoring.sh land-fx
+30 8 * * * "$ATST_HOME/image_report.sh        land-fx
+*  * * * * "$ATST_HOME/check_monitoring.sh"   land-fx
+*  * * * * "$ATST_HOME/check_order.sh"        land-fx
+*  * * * * "$ATST_HOME/check_process.sh"      land-fx
+*  * * * * "$ATST_HOME/check_ping.sh"         land-fx
+*  * * * * "$ATST_HOME/check_price.sh"        land-fx
+*  * * * * "$ATST_HOME/check_spread.sh"       land-fx
 ```
 
 
@@ -91,9 +99,9 @@ status=stopped, pid= -, name=land-fx
 ```
 
 
-10分毎に MetaTrader が動いているかチェックされるので、10分程度で  MetaTrader が動いていない旨の通知がLINEに届く  
+1分毎に MetaTrader が動いているかチェックされるので、1分程度で  MetaTrader が動いていない旨の通知がLINEに届く  
 <img src="./images/remote29.png" width="280px">  
 
 
 ## 次のステップ
-* [外側からの監視の設定](./setup_stackdriver)
+* [ポジション新規／決済、価格、スプレッド、Pingの異常検知を設定](./setup_monitoring2)

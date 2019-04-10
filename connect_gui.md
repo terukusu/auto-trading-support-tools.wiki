@@ -13,6 +13,7 @@
 $ gcloud compute ssh --ssh-flag="-L5901:localhost:5901" <ユーザー名>@tradevm ← これはローカルマシンで実行
 ```
 
+※ GUIを使用する場合は「--ssh-flag="-L5901:localhost:5901"」をつけて接続する必要が有ります。
 
 以下を実行してGUIが起動していることを確認する。
 ```
@@ -40,7 +41,7 @@ Mac なら画面右上の「虫めがねアイコン」→「画面共有.app」
 <img src="./images/remote2.png" width="480px">
 
 
-パスワードに vncserver に設定したパスワード入力して、「接続」をクリック  
+パスワードにデフォルトパスワードの「123123」と入力して、「接続」をクリック  
 <img src="./images/remote3.png" width="480px">
 
 
