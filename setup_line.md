@@ -36,7 +36,7 @@ LINE通知の設定が完了しました。テストメッセージを送信し�
 <img src="./images/line_notify_5.png" width="280px" />  
 
 
-ターミナル画面は↓こうlsなっているはず
+ターミナル画面は↓こうなっているはず
 <img src="./images/line_notify_6.png" width="480px" />  
 
 ## 次のステップ
