@@ -36,7 +36,10 @@ $ ~/auto-trading-support-tools-master/setup_monitoring_ea.sh
 5. これで「2.」で表示したチャートに TerminalMonitoring が設定され、データファイルにモニタリングデータを書き出している状態。
 
 
-なにか異常を検知したり、ポジションの新規や決済が有れば通知されます。
+<img src="./images/monitoring2.png" width="380px">  
+
+
+移行、何か異常を検知したり、ポジションの新規や決済が有れば通知されます。
 
 
 ↓ crontab でいうとこの辺りがこの監視を担当しています
@@ -47,14 +50,14 @@ $ ~/auto-trading-support-tools-master/setup_monitoring_ea.sh
 0 9 * * * "$ATST_HOME/check_daily.sh"
 * * * * * "$ATST_HOME/check_reboot.sh"
 
-30 6 * * * "$ATST_HOME/truncate_monitoring.sh land-fx
-30 8 * * * "$ATST_HOME/image_report.sh        land-fx
-*  * * * * "$ATST_HOME/check_monitoring.sh"   land-fx ← モニタリングデータ書き出しが継続しているか
-*  * * * * "$ATST_HOME/check_order.sh"        land-fx ← ポジションの新規・決済
-*  * * * * "$ATST_HOME/check_process.sh"      land-fx
-*  * * * * "$ATST_HOME/check_ping.sh"         land-fx ← Ping 異常
-*  * * * * "$ATST_HOME/check_price.sh"        land-fx ← 値動き異常
-*  * * * * "$ATST_HOME/check_spread.sh"       land-fx ← スプレッド異常
+30 6 * * * "$ATST_HOME/truncate_monitoring.sh" land-fx
+30 8 * * * "$ATST_HOME/image_report.sh"        land-fx
+*  * * * * "$ATST_HOME/check_monitoring.sh"    land-fx ← モニタリングデータ書き出しが継続しているか
+*  * * * * "$ATST_HOME/check_order.sh"         land-fx ← ポジションの新規・決済
+*  * * * * "$ATST_HOME/check_process.sh"       land-fx
+*  * * * * "$ATST_HOME/check_ping.sh"          land-fx ← Ping 異常
+*  * * * * "$ATST_HOME/check_price.sh"         land-fx ← 値動き異常
+*  * * * * "$ATST_HOME/check_spread.sh"        land-fx ← スプレッド異常
 ```
 
 
