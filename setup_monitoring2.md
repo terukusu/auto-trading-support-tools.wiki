@@ -42,8 +42,11 @@ $ ~/auto-trading-support-tools-master/setup_monitoring_ea.sh
 6. モニタリングデータが書き出されていることを確認すために、VMインスタンスへSSHログインしたターミナルから以下を実行
 ```
 $ ~/auto-trading-support-tools-master/mtctl.sh monitor land-fx
+```
 
-↓ そうするとこのように表示され15秒毎に一行ずつ増えていっていることを確認する。 確認したら Ctrl + C で終了する。
+
+7. ↓ そうするとこのように表示されるので、しばらく眺めて15秒毎に一行ずつ増えていっていることを確認する。 確認したら Ctrl + C で終了する。
+```
 =================================
 loading monitoring data from file: /home/teru/.wine/drive_c/Program Files/Land-FX MetaTrader 4 Terminal/MQL4/Files/terminal_monitoring.csv
 press Ctrl+c to stop.
