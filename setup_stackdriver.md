@@ -75,7 +75,7 @@ Google Cloud Platform のモニタリングツールである Stackdriver を使
 * 「Name of Policy」は通知された時にわかりやすい名前を
 
 
-7. [Google Compute Engine のコンソールで](https://console.cloud.google.com/compute/instances?authuser=1&hl=ja) のコンソールで VM インスタンスを「停止」してみて、しばらくしたらダウンを検知して通知が来ることを確認する  
+7. [Google Compute Engine のコンソールで](https://console.cloud.google.com/compute/instances?authuser=1&hl=ja) VM インスタンスを「停止」してみて、しばらくしたらダウンを検知して通知が来ることを確認する  
 <img src="./images/remote42.png" width="280px">  
 
 設定直後は最初はデータが溜まるのに時間がかかるので、検知に20分ほどかかることがあります。
