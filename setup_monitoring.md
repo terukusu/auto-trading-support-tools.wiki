@@ -39,22 +39,26 @@ $ crontab -l
 ↓この様に表示されればOK
 ```
 MAILTO=""
-ATST_HOME="/path/to/the/atst_home" ← ここは大抵 /home/<ユーザー名>/auto-trading..... となっているはず
+PATH="/path/to/the/atst_home:/bin:/usr/bin:/usr/local/bin" ← /path/to/the... の部分は大抵 /home/<ユーザー名>/auto-trading..... となっているはず
 
-# start MetaTrader automatically at boot time
-@reboot   "$ATST_HOME/mtctl.sh" start         land-fx
+# List of MetaTrader which should be Monitored.
+# It consists of space separated, single quoted MetaTrader name.
+# ex. "('Land-FX' 'MetaTrader 5' 'MetaTrader 4')"
+TARGET="('Land-FX')"
 
-0 9 * * * "$ATST_HOME/check_daily.sh"
-* * * * * "$ATST_HOME/check_reboot.sh"
+0 9 * * * check_daily.sh
+* * * * * check_reboot.sh
 
-30 6 * * * "$ATST_HOME/truncate_monitoring.sh" land-fx
-30 8 * * * "$ATST_HOME/image_report.sh"        land-fx
-*  * * * * "$ATST_HOME/check_monitoring.sh"   land-fx
-*  * * * * "$ATST_HOME/check_order.sh"        land-fx
-*  * * * * "$ATST_HOME/check_process.sh"      land-fx
-*  * * * * "$ATST_HOME/check_ping.sh"         land-fx
-*  * * * * "$ATST_HOME/check_price.sh"        land-fx
-*  * * * * "$ATST_HOME/check_spread.sh"       land-fx
+@reboot    wrapper.sh                  "$TARGET" mtctl.sh start
+30 6 * * * wrapper.sh                  "$TARGET" truncate_monitoring.sh
+30 8 * * * wrapper.sh                  "$TARGET" report_image.sh
+*  * * * * sleep 10; wrapper.sh        "$TARGET" check_order.sh
+*  * * * * sleep 40; wrapper.sh        "$TARGET" check_order.sh
+*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_monitoring.sh
+*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_process.sh
+*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_ping.sh
+*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_price.sh
+*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_spread.sh
 ```
 
 
