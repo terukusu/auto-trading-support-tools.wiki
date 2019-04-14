@@ -42,12 +42,11 @@ $ ~/auto-trading-support-tools-master/setup_monitoring_ea.sh
 移行、何か異常を検知したり、ポジションの新規や決済が有れば通知されます。
 
 
-↓ crontab でいうとこの辺りがこの監視を担当しています
+↓ crontab でいうとこの辺りのスケジュールがこの監視に該当しています
 ```
 *  * * * * sleep 10; wrapper.sh        "$TARGET" check_order.sh      ← ポジションの新規・決済
 *  * * * * sleep 40; wrapper.sh        "$TARGET" check_order.sh      ← ポジションの新規・決済
 *  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_monitoring.sh ← モニタリングデータ書き出しが継続しているか
-*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_process.sh
 *  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_ping.sh       ← Ping 異常
 *  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_price.sh      ← 値動き異常
 *  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_spread.sh     ← スプレッド異常
