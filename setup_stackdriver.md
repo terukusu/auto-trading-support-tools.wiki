@@ -66,7 +66,7 @@ Google Cloud Platform のモニタリングツールである Stackdriver を使
 <img src="./images/remote41.png" width="280px">
 
 
-5. 通知先を入力して「Add Notification Channel」、ポリシー名も設定する。(赤枠の部分)  
+5. 通知先を入力して「Add Notification Channel」、ポリシー名も設定して(赤枠の部分)、  「Save」で保存
 <img src="./images/remote40.png" width="280px">
 
 
