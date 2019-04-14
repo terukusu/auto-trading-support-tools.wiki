@@ -39,6 +39,21 @@ $ ~/auto-trading-support-tools-master/setup_monitoring_ea.sh
 <img src="./images/monitoring2.png" width="380px">  
 
 
+6. モニタリングデータが書き出されていることを確認する。VMインスタンスへSSHログインしたターミナルから以下を実行
+```
+$ ~/auto-trading-support-tools-master/mtctl.sh monitor land-fx
+
+↓ そうするとこのように表示され15秒毎に一行増えていっていることを確認する。
+=================================
+loading monitoring data from file: /home/teru/.wine/drive_c/Program Files/Land-FX MetaTrader 4 Terminal/MQL4/Files/terminal_monitoring.csv
+press Ctrl+c to stop.
+=================================
+1555231930,1555113299,111.998,112.027,29,139193,0.0100,USDJPY
+1555231945,1555113299,111.998,112.027,29,139193,0.0100,USDJPY
+1555231960,1555113299,111.998,112.027,29,139193,0.0100,USDJPY
+1555231975,1555113299,111.998,112.027,29,139193,0.0100,USDJPY
+```
+
 以降、何か異常を検知したり、ポジションの新規や決済が有れば通知されます。
 
 
