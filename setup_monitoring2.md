@@ -43,7 +43,7 @@ $ ~/auto-trading-support-tools-master/setup_monitoring_ea.sh
 ```
 $ ~/auto-trading-support-tools-master/mtctl.sh monitor land-fx
 
-↓ そうするとこのように表示され15秒毎に一行増えていっていることを確認する。 確認したら Ctrl + C で終了する。
+↓ そうするとこのように表示され15秒毎に一行ずつ増えていっていることを確認する。 確認したら Ctrl + C で終了する。
 =================================
 loading monitoring data from file: /home/teru/.wine/drive_c/Program Files/Land-FX MetaTrader 4 Terminal/MQL4/Files/terminal_monitoring.csv
 press Ctrl+c to stop.
