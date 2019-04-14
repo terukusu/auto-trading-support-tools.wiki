@@ -44,20 +44,13 @@ $ ~/auto-trading-support-tools-master/setup_monitoring_ea.sh
 
 ↓ crontab でいうとこの辺りがこの監視を担当しています
 ```
-# start MetaTrader automatically at boot time
-@reboot   "$ATST_HOME/mtctl.sh" start         land-fx
-
-0 9 * * * "$ATST_HOME/check_daily.sh"
-* * * * * "$ATST_HOME/check_reboot.sh"
-
-30 6 * * * "$ATST_HOME/truncate_monitoring.sh" land-fx
-30 8 * * * "$ATST_HOME/image_report.sh"        land-fx
-*  * * * * "$ATST_HOME/check_monitoring.sh"    land-fx ← モニタリングデータ書き出しが継続しているか
-*  * * * * "$ATST_HOME/check_order.sh"         land-fx ← ポジションの新規・決済
-*  * * * * "$ATST_HOME/check_process.sh"       land-fx
-*  * * * * "$ATST_HOME/check_ping.sh"          land-fx ← Ping 異常
-*  * * * * "$ATST_HOME/check_price.sh"         land-fx ← 値動き異常
-*  * * * * "$ATST_HOME/check_spread.sh"        land-fx ← スプレッド異常
+*  * * * * sleep 10; wrapper.sh        "$TARGET" check_order.sh      ← ポジションの新規・決済
+*  * * * * sleep 40; wrapper.sh        "$TARGET" check_order.sh      ← ポジションの新規・決済
+*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_monitoring.sh ← モニタリングデータ書き出しが継続しているか
+*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_process.sh
+*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_ping.sh       ← Ping 異常
+*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_price.sh      ← 値動き異常
+*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_spread.sh     ← スプレッド異常
 ```
 
 
