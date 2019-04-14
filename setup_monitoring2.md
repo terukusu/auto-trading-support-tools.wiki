@@ -26,10 +26,10 @@ $ ~/auto-trading-support-tools-master/setup_monitoring_ea.sh
 売買用のチャートと同じ通貨ペア同じ時間枠にしておくのがオススメ。
 
 
-3. MetaTrader の左中段の「ナビゲーター」→ 「エキスパート」を右クリック →「更新」を選ぶ
+3. MetaTrader の左中段の「ナビゲーター」→ 「エキスパートアドバイザー」を右クリック →「更新」を選ぶ
 
 
-4. 「エキスパート」から「TerminalMonitoring」を右クリック→「チャートに表示」を選ぶ。
+4. 「エキスパートアドバイザー」から「TerminalMonitoring」を右クリック→「チャートに表示」を選ぶ。
 設定ダイアログが表示されるが、今は何も設定しなくてOK。
 
 
