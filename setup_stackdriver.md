@@ -83,3 +83,7 @@ Google Cloud Platform のモニタリングツールである Stackdriver を使
 
 8. ダウンが検知された VM インスタンスに対して、[Google Compute Engine のコンソールで](https://console.cloud.google.com/compute/instances?authuser=1&hl=ja) VM インスタンスを「開始」してみて、しばらくしたら回復を検知して通知が来ることを確認する  
 <img src="./images/remote43.png" width="280px">
+
+
+---
+[Topへ戻る](./Home)
