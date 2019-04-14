@@ -39,7 +39,7 @@ $ ~/auto-trading-support-tools-master/setup_monitoring_ea.sh
 <img src="./images/monitoring2.png" width="380px">  
 
 
-移行、何か異常を検知したり、ポジションの新規や決済が有れば通知されます。
+以降、何か異常を検知したり、ポジションの新規や決済が有れば通知されます。
 
 
 ↓ crontab でいうとこの辺りのスケジュールがこの監視に該当しています
