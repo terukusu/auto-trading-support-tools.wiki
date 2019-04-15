@@ -123,7 +123,7 @@ $ ~/auto-trading-support-tools-master/mtctl.sh start land-fx
 これで可能な限り使用メモリを削減できている状態
 
 ## 参考
-MT5 をインストールする手順
+### MT5 をインストールする手順
 
 VMインスタンスへSSHログインしたターミナル上で以下を実行
 ```
@@ -134,9 +134,10 @@ $ wine mt5setup.exe
 
 
 「次へ」や「完了」をクリックして進めてインストールを完了する  
-<img src="./images/remote10.png" width="480px" />  
+<img src="./images/remote14.png" width="480px" />  
 
-* インストールダイアログが消えたあとしばらくすると自動的にMetaTraderが立ち上がり、このような画面になります
+* インストールダイアログが消えたあとしばらくすると自動的にMetaTraderが立ち上がり、このような画面になります。
+MT5では自動的にデモ口座が作成されログインした状態になります。
 
 
 ## 次のステップ

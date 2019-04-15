@@ -107,6 +107,12 @@ status=stopped, pid= -, name=land-fx
 <img src="./images/remote29.png" width="280px">  
 
 
+確認が終わったらまたMetaTraderを起動しておく。一分程度で MetaTrader 再開の通知が来ます。
+```
+~/auto-trading-support-tools-master/mtctl.sh start land-fx
+```
+
+
 ## 次のステップ
 * [ポジション新規／決済、価格、スプレッド、Pingの異常検知を設定](./setup_monitoring2)
 

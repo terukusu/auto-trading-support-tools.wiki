@@ -2,7 +2,7 @@
 
 ## 概要
 いくら VMインスタンス の内側から監視していても、
-VMインスタンスそのものがダウンしたり、ネットワークがダウンした場合は LINE通知の届きようが有りません。
+VMインスタンスそのものがダウンしたり、ネットワークがダウンした場合は 通知の届きようが有りません。
 そのような監視は VMインスタンス の外側から行う必要が有ります。
 
 
@@ -66,7 +66,7 @@ Google Cloud Platform のモニタリングツールである Stackdriver を使
 <img src="./images/remote41.png" width="280px">
 
 
-5. 通知先を入力して「Add Notification Channel」、ポリシー名も設定する。(赤枠の部分)  
+5. 通知先を入力して「Add Notification Channel」、ポリシー名も設定して、  「Save」で保存
 <img src="./images/remote40.png" width="280px">
 
 
@@ -75,7 +75,7 @@ Google Cloud Platform のモニタリングツールである Stackdriver を使
 * 「Name of Policy」は通知された時にわかりやすい名前を
 
 
-7. [Google Compute Engine のコンソールで](https://console.cloud.google.com/compute/instances?authuser=1&hl=ja) のコンソールで VM インスタンスを「停止」してみて、しばらくしたらダウンを検知して通知が来ることを確認する  
+7. [Google Compute Engine のコンソールで](https://console.cloud.google.com/compute/instances?authuser=1&hl=ja) VM インスタンスを「停止」してみて、しばらくしたらダウンを検知して通知が来ることを確認する  
 <img src="./images/remote42.png" width="280px">  
 
 設定直後は最初はデータが溜まるのに時間がかかるので、検知に20分ほどかかることがあります。

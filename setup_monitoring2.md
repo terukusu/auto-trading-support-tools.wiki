@@ -26,10 +26,10 @@ $ ~/auto-trading-support-tools-master/setup_monitoring_ea.sh
 売買用のチャートと同じ通貨ペア同じ時間枠にしておくのがオススメ。
 
 
-3. MetaTrader の左中段の「ナビゲーター」→ 「エキスパート」を右クリック →「更新」を選ぶ
+3. MetaTrader の左中段の「ナビゲーター」→ 「エキスパートアドバイザー」を右クリック →「更新」を選ぶ
 
 
-4. 「エキスパート」から「TerminalMonitoring」を右クリック→「チャートに表示」を選ぶ。
+4. 「エキスパートアドバイザー」から「TerminalMonitoring」を右クリック→「チャートに表示」を選ぶ。
 設定ダイアログが表示されるが、今は何も設定しなくてOK。
 
 
@@ -42,8 +42,11 @@ $ ~/auto-trading-support-tools-master/setup_monitoring_ea.sh
 6. モニタリングデータが書き出されていることを確認すために、VMインスタンスへSSHログインしたターミナルから以下を実行
 ```
 $ ~/auto-trading-support-tools-master/mtctl.sh monitor land-fx
+```
 
-↓ そうするとこのように表示され15秒毎に一行ずつ増えていっていることを確認する。 確認したら Ctrl + C で終了する。
+
+7. ↓ そうするとこのように表示されるので、しばらく眺めて15秒毎に一行ずつ増えていっていることを確認する。 確認したら Ctrl + C で終了する。
+```
 =================================
 loading monitoring data from file: /home/teru/.wine/drive_c/Program Files/Land-FX MetaTrader 4 Terminal/MQL4/Files/terminal_monitoring.csv
 press Ctrl+c to stop.
