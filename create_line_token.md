@@ -35,3 +35,6 @@ LINE Notify のWebサイトにログインするためには、LINE に設定し
 
 ## 次のステップ
 * [LINE への通知設定(VM 側)](setup_line)
+
+---
+[Topへ戻る](./Home)

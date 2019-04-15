@@ -140,4 +140,7 @@ $ wine mt5setup.exe
 
 
 ## 次のステップ
-* [LINE への通知設定(LINE 側)](create_line_token)
+* [自動売買を開始する](setup_ea)
+
+---
+[Topへ戻る](./Home)
