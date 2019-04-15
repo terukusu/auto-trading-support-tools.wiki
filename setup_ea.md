@@ -27,6 +27,10 @@
 
 <img src="./images/remote18.png" width="480px" />  
 
+
+これで、平日でマーケットが開いていれば1日に数回はトレードするはずです。
+
+
 ## 次のステップ
 * [LINE への通知設定(LINE 側)](create_line_token)
 
