@@ -29,12 +29,12 @@ VNC Server is running at DISPLAY :1, pid=21696
 
 ### ローカルマシンからリモート接続ソフトでVMへ接続
 
-Mac なら画面右上の「虫めがねアイコン」→「画面共有.app」と入力し画面共有を起動。  
+Mac なら画面右上の「虫めがねアイコン」→「画面共有.app」と入力し画面共有を起動。  Winなら[VNC Viewer](https://www.realvnc.com/en/connect/download/viewer/)をインストールしてそれを起動。
 <img src="./images/remote1.png" width="480px">  
 
 * もしくは Mac の Fainder のメニューバーから 「移動」 → 「サーバーへ接続」 で、 `vnc://localhost:5901` と入力する
 * もしくは [VNC Viewer](https://www.realvnc.com/en/connect/download/viewer/)をインストールしてそれを起動
-    * VNCViewer は Mac 以外版もある
+    * VNCViewer は Mac 版も有り。画面共有.appより使いやすい。
 
 
 接続先に `localhost:5901` と入力して、「接続」をクリック  
