@@ -114,7 +114,7 @@ status=stopped, pid= -, name=land-fx
 
 
 ## 次のステップ
-* [ポジション新規／決済、価格、スプレッド、Pingの異常検知を設定](./setup_monitoring2)
+* [自動売買を開始する](./setup_ea)
 
 ---
 [Topへ戻る](./Home)

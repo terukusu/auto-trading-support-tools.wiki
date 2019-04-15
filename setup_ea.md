@@ -32,7 +32,7 @@
 
 
 ## 次のステップ
-* [LINE への通知設定(LINE 側)](create_line_token)
+* [ポジション新規／決済、価格、スプレッド、Pingの異常検知を設定](./setup_monitoring2)
 
 ---
 [Topへ戻る](./Home)
