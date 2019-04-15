@@ -60,8 +60,10 @@ MetaTraderのクラッシュやサーバーの予期せぬ再起動を検知し�
 * スプレッド等のモニタリングデータをファイルに書き出すためのEA
 
 ## Google の無料VPSでの例
-まっさらな Linux VPS → 自動売買開始 → 監視 → LINE通知 までを一通りやってみましょうヽ(=´▽`=)ﾉ
-[Google Cloud Platform](https://cloud.google.com/?hl=ja) の一番低スペックの[VPS(VMインスタンス)](https://cloud.google.com/compute/?hl=ja)は[無料で使えて](https://cloud.google.com/free/?hl=ja)十分実用に耐えるので、とりあえずこれで。
+まっさらな Linux VPS → 自動売買開始 → 監視 → 通知 までを一通りやってみましょうヽ(=´▽`=)ﾉ
+
+
+[Google Cloud Platform](https://cloud.google.com/products/?hl=ja) の一番低スペックの[VPS(VMインスタンス)](https://cloud.google.com/compute/?hl=ja)は[無料で使えて](https://cloud.google.com/free/?hl=ja)十分実用に耐えるので、とりあえずこれで。
 
 
 1. [VMインスタンス作成](./create_vm_gce)
