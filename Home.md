@@ -59,8 +59,10 @@ MetaTraderのクラッシュやサーバーの予期せぬ再起動を検知し�
     * MT5を使う場合は[インストーラの起動も手動](./install_mt#mt5-%E3%82%92%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E3%81%99%E3%82%8B%E6%89%8B%E9%A0%86)
 * スプレッド等のモニタリングデータをファイルに書き出すためのEA
 
-## Google Compute Engin の無料VMインスタンスでの例
+## Google の無料VPSでの例
 まっさらな Linux VPS → 自動売買開始 → 監視 → LINE通知 までを一通りやってみましょうヽ(=´▽`=)ﾉ
+[Google Cloud Platform](https://cloud.google.com/?hl=ja) の一番低スペックの[VPS(VMインスタンス)](https://cloud.google.com/compute/?hl=ja)は[無料で使えて](https://cloud.google.com/free/?hl=ja)十分実用に耐えるので、とりあえずこれで。
+
 
 1. [VMインスタンス作成](./create_vm_gce)
 1. [自動売買に必要なものをインストール](./install_misc)

@@ -17,11 +17,11 @@ Ubuntu14〜18 あたりの Ubuntu の VPS ならばなんでもOK.
 
 ローカルマシンのターミナルで以下を実行
 ```
-$ gcloud compute instances create tradevm --machine-type f1-micro --zone us-west2-a --image-project ubuntu-os-cloud --image-family ubuntu-minimal-1804-lts --boot-disk-type pd-standard --boot-disk-size 30
+$ gcloud compute instances create tradevm --machine-type f1-micro --zone us-west1-b --image-project ubuntu-os-cloud --image-family ubuntu-minimal-1804-lts --boot-disk-type pd-standard --boot-disk-size 30
 .....
 
 NAME     ZONE        MACHINE_TYPE  PREEMPTIBLE  INTERNAL_IP  EXTERNAL_IP     STATUS
-tradevm  us-west2-a  f1-micro                   xx.xxx.x.x   xxx.xxx.xxx.xxx  RUNNING
+tradevm  us-west1-b  f1-micro                   xx.xxx.x.x   xxx.xxx.xxx.xxx  RUNNING
 ```  
 
 ディスク容量が少なすぎてパフォーマンスが・・・のようなエラーメッセージが出るが気にせず進めてOK
