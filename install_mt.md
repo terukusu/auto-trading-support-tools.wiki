@@ -123,7 +123,7 @@ $ ~/auto-trading-support-tools-master/mtctl.sh start land-fx
 これで可能な限り使用メモリを削減できている状態
 
 ## 参考
-MT5 をインストールする手順
+### MT5 をインストールする手順
 
 VMインスタンスへSSHログインしたターミナル上で以下を実行
 ```
