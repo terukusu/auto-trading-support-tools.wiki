@@ -34,7 +34,7 @@ Mac なら画面右上の「虫めがねアイコン」→「画面共有.app」
 
 * もしくは Mac の Fainder のメニューバーから 「移動」 → 「サーバーへ接続」 で、 `vnc://localhost:5901` と入力する
 * もしくは [VNC Viewer](https://www.realvnc.com/en/connect/download/viewer/)をインストールしてそれを起動
-    * VNCViewer は Mac 版も有り。画面共有.appより使いやすい。
+    * VNCViewer は Mac 版も有り。画面共有.appより使いやすい
 
 
 接続先に `localhost:5901` と入力して、「接続」をクリック  
