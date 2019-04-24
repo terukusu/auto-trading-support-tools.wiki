@@ -9,7 +9,7 @@ VMインスタンスそのものがダウンしたり、ネットワークがダ
 Google Cloud Platform のモニタリングツールである Stackdriver を使用して監視を行い、問題を検知すればメールで通知する設定方法を紹介します。
 
 また、メールより少し複雑ですが、LINE Notify へ通知することも可能です。
-LINEへ通知したい方は[こちら](../../../stackdriver-line-notify)を御覧ください。
+LINEへ通知したい方は[こちら](../../stackdriver-line-notify)を御覧ください。
 
 問題が発生して1〜2分以内に検知されます。
 
