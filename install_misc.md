@@ -18,27 +18,10 @@
 
 ## 手順
 
-圧縮展開ソフトのインストール  
-VMインスタンスへSSHログインしたターミナル上で以下を実行
-
+auto-trading-support-tools をダウンロード ＆ MetaTraderに必要なものをインストールします。  
+VMインスタンスへSSHログインしたターミナル上で以下を実行する。
 ```
-$ sudo apt update
-$ sudo apt install -y unzip
-```
-
-
-auto-trading-support-tools をダウンロード＆展開
-
-```
-$ wget https://github.com/terukusu/auto-trading-support-tools/archive/master.zip
-$ unzip master.zip
-```
-
-
-MetaTraderに必要なものをインストール
-
-```
-$ ~/auto-trading-support-tools-master/install_required_for_mt.sh
+$ eval "$(wget -q -O - https://gist.github.com/terukusu/b21d1672676fc40173ba10f6952a4c18/raw/init_atst.sh)"
 ```
 
 
