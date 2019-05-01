@@ -17,7 +17,7 @@
 1. スマートフォン用SSHクライアント [ConnectBot](https://play.google.com/store/apps/details?id=org.connectbot) をインストールする
 
 
-2. スマートフォン用 [VNC Viewer](https://play.google.com/store/apps/details?id=com.realvnc.viewer.android) をインストールする
+1. スマートフォン用 [VNC Viewer](https://play.google.com/store/apps/details?id=com.realvnc.viewer.android) をインストールする
 
 ### 暗号化鍵の作成
 1. ConnectBotを起動し、右上のメニューから「公開鍵管理」→ 画面右上「＋」ボタン と遷移して鍵作成画面を表示する  
