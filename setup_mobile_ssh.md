@@ -17,14 +17,14 @@
 1. スマートフォン用SSHクライアント [ConnectBot](https://play.google.com/store/apps/details?id=org.connectbot) をインストールする
 
 
-1. スマートフォン用 [VNC Viewer](https://play.google.com/store/apps/details?id=com.realvnc.viewer.android) をインストールする
+2. スマートフォン用 [VNC Viewer](https://play.google.com/store/apps/details?id=com.realvnc.viewer.android) をインストールする
 
 ### 暗号化鍵の作成
 1. ConnectBotを起動し、右上のメニューから「公開鍵管理」→ 画面右上「＋」ボタン と遷移して鍵作成画面を表示する  
 <img src="./images/sp_ssh_cb1.png" width="200px" />
 
 
-1. 鍵作成画面で以下のように入力して「生成」をタップ。画面の支持に従って作成を進める。  
+2. 鍵作成画面で以下のように入力して「生成」をタップ。画面の支持に従って作成を進める。  
 ※ 「ubuntu」 の部分はVMインスタンスにログインするユーザー名と同じにしておくこと  
 <img src="./images/sp_ssh_cb3.png" width="200px" />  
 
