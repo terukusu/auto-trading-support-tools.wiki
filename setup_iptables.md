@@ -37,3 +37,7 @@ $ sudo dpkg-reconfigure iptables-persistent
 * sshdの待受ポートを別ポート(例えば 10022)に変更。
     * iptablesで許可するポートも合わせて変更が必要
 * SSHは公開鍵認証のみ許可(パスワード認証は拒否)
+
+
+---
+[Topへ戻る](./Home)
