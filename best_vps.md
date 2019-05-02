@@ -1,6 +1,7 @@
 # オススメVPS
 
 MetaTrader4/5 での自動売買をするのにオススメなVPSサービスを紹介します。
+VPSを選ぶ際の考慮事項も少々。
 
 ## 結論
 ### [Google Compute Engine](https://cloud.google.com/compute/)
