@@ -3,7 +3,7 @@
 とくに複数の MT4/5 を扱う手間を軽減するためのものです。  
 
 
-このツールや関連する情報については無保証です。このツールや情報を使用して被るいかなる損害も当方は一切責任を負いません。ご利用は自己責任となります。
+このツールや関連する情報については無保証です。このツールや関連する情報を使用して被るいかなる損害も当方は一切責任を負いません。ご利用は自己責任となります。
 
 
 このツール群の外側も含めた全体構成  
@@ -82,7 +82,7 @@ MetaTraderのクラッシュやサーバーの予期せぬ再起動を検知し�
 
 
 を、一通り行っている作業動画がこちら↓  
-[<img src="./images/install_thumb.png" width="280px">](https://youtu.be/_NWUpf0n5mw)
+[<img src="./images/install_thumb.png" width="280px">](https://youtu.be/6kdOmCvU9ZU)
 
 ### おまけ
 * [Stackdriver で外側からの監視](./setup_stackdriver)
