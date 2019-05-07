@@ -14,19 +14,22 @@ VPSが使用可能になると以下の情報が提供される。メールで�
 * rootユーザー(管理者)パスワード
     * 登録時に自分で指定する場合も、VPSサービス側で発行する場合も有る
 
-オススメは [mrVM](https://mrvm.net/) というサービスの「[VPS - NAT256 (SG-Singapore)](https://clients.mrvm.net/cart.php?a=confproduct&i=1)」。おすすめポイントは「[オススメVPS](./best_vps)」のコーナーに記載の通り。
-
-mrVM を使うなら登録時のOperatingSystem(OS)選択は「Debian8」を選ぶこと。（一度使用可能になった後、管理サイトからOS再インストールするときは Ubuntu16 も選べるのでそれでも良い)
-
 ### 初期設定
 1. まずはrootユーザーでVPSにアクセス
 ```
 $ ssh root@<IPアドレス>
 or
-$ ssh -P <ポート> root@<IPアドレス>
+$ ssh -P <ポート> root@<IPアドレス> ← ポートが22じゃない場合
 ```
 
 
+2. sudo コマンドをインストール。(既にインストール済みなら不要)
 ```
-$ apt install -y sudo
+# apt install -y sudo
+```
+
+
+3. 普段使うユーザーを作成＆設定
+```
+# useradd <ユーザー名>
 ```
