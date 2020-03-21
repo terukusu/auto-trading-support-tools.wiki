@@ -24,6 +24,11 @@ VMインスタンスへSSHログインしたターミナル上で以下を実行
 $ eval "$(wget -q -O - https://gist.github.com/terukusu/b21d1672676fc40173ba10f6952a4c18/raw/init_atst.sh)"
 ```
 
+※ もし上記を実行した時に 「wget: command not found」の様なエラーが出た場合は以下を実行してから再実行してください
+```
+$ sudo apt install wget
+```
+
 
 ↓ この表示になったら「exit」コマンドで一旦切断する。日本語表示等の設定を反映させるために。
 ```
