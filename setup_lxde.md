@@ -60,7 +60,8 @@ $  nano  ~/.vnc/xstartup
 ```
 x-window-manager の行を有効にして、lxsessionの行をコメントアウトする  
 <img src="./images/setup_lxde_6.png" width="380px">    
-1. VMのターミナルで以下を実行してOpenboxを選ぶ
+
+2. VMのターミナルで以下を実行してOpenboxを選ぶ
 
 ```
 $ sudo update-alternatives --config x-window-manager
