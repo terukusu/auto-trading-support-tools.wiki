@@ -87,7 +87,7 @@ $  sudo reboot
 
 4. ローカルマシンからVMインスタンスの GUI に接続する  
 デスクトップ環境が除外されてOpenboxだけが動いているスッキリしたデスクトップになっているはず  
-<img src="./images/setup_lxde_7.png" width="380px">    
+<img src="./images/setup_lxde_7.png" width="480px">    
 
 
 
