@@ -80,6 +80,17 @@ alternative x-window-manager (/usr/bin/x-window-manager を提供) には 3 個�
 現在の選択 [*] を保持するには <Enter>、さもなければ選択肢の番号のキーを押してください:
 ```
 
+3. ターミナルで以下を実行してを再起動する
+```
+$  sudo reboot
+```
+
+4. ローカルマシンからVMインスタンスの GUI に接続する  
+デスクトップ環境が除外されてOpenboxだけが動いているスッキリしたデスクトップになっているはず  
+<img src="./images/setup_lxde_7.png" width="380px">    
+
+
+
 ### ウィンドウマネージャをATST標準(wm2)に戻す
 ↑の手順で、wm2 を選択する
 
