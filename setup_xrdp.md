@@ -51,7 +51,7 @@ $ gcloud compute ssh --ssh-flag="-L13389:localhost:3389" <ユーザー名>@trade
 パスワードはVNC Serverへの接続パスワード(デフォルトでは「123123」)  
 <img src="./images/setup_xrdp_client_mac_2.png" width="280px">  
 
-接続が成功すると以下のうような画面になります。（メニューバーの「Window」から 「Fit to window」を選ぶとこのようにWindowsサイズに合わせて拡縮表示されます。）
+接続が成功すると以下のうような画面になります。（メニューバーの「Window」から 「Fit to window」を選ぶとこのようにWindowsサイズに合わせて拡縮表示されます。）  
 <img src="./images/setup_xrdp_client_mac_3.png" width="280px">  
 
 
@@ -66,7 +66,7 @@ $ gcloud compute ssh --ssh-flag="-L13389:localhost:3389" <ユーザー名>@trade
 パスワードはVNC Serverへの接続パスワード(デフォルトでは「123123」)  
 <img src="./images/setup_xrdp_client_win_2.png" width="280px">  
 
-接続が成功すると以下のうような画面になります。
+接続が成功すると以下のうような画面になります。  
 <img src="./images/setup_xrdp_client_win_3.png" width="280px">  
 
 
