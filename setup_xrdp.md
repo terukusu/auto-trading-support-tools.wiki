@@ -40,8 +40,8 @@ RDPクライアント(Windowsなら「リモートデスクトップ接続」、
 $ gcloud compute ssh --ssh-flag="-L13389:localhost:3389" <ユーザー名>@tradevm ← これはローカルマシンで実行
 ```
 
-* XRDPを使用する場合は「`--ssh-flag="-L13389:localhost:3389"`」をつけて接続する必要が有ります
-* vncserverと両方を使用する場合は「`--ssh-flag="-L5901:localhost:5901 -L13389:localhost:3389"`」でOK
+* RDPを使用する場合は「`--ssh-flag="-L13389:localhost:3389"`」をつけて接続する必要が有ります
+* VNCクライアントと両方を使用する場合は「`--ssh-flag="-L5901:localhost:5901 -L13389:localhost:3389"`」でOK
 
 
 2. RDPクライアントを使用してVMインスタンスへ接続する
