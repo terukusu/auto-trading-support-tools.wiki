@@ -83,7 +83,7 @@ GCPを使用している場合は、標準でRDP接続を許可してあるの�
 <img src="./images/setup_xrdp_security_1.png" width="480px">  
 
 
-2.  [GCPコンソール](https://console.cloud.google.com/)の「VPCネットワーク」→「ファイアウォール」→「ファイアウォールルールを作成」で以下の通りのルールを作成します。(自動売買ようのVMに直接のRDP接続は拒否するというルール)  
+2.  [GCPコンソール](https://console.cloud.google.com/)の「VPCネットワーク」→「ファイアウォール」→「ファイアウォールルールを作成」で以下の通りのルールを作成します。(自動売買用VMへの直接RDP接続は拒否するというルール)  
 <img src="./images/setup_xrdp_security_2.png" width="640px">  
 
 3. 確認する  
