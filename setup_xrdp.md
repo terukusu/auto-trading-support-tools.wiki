@@ -77,7 +77,7 @@ $ gcloud compute ssh --ssh-flag="-L13389:localhost:3389" <ユーザー名>@trade
 
 
 ### セキュリティ対策
-GCPを使用している場合は、標準でRDP接続を許可してあるので自動売買用のVMが乗っ取られる可能性が高いです。このページで紹介しているSSHを介してのRDP以外は拒否するように設定しておきましょう。
+GCPを使用している場合は、標準でRDP接続を許可してあるので自動売買用のVMが乗っ取られる可能性が高いです。このページで紹介しているSSHを介してのRDP以外は拒否するように設定しておきましょう。(GCP 以外のVPSでは「[パケットフィルタリングの設定](./setup_iptables)」を参考にSSH経由以外は全拒否する設定を(自己責任で :-p))
 
 1. [GCPコンソール](https://console.cloud.google.com/)の「Comput Engine」→ VMインスタンスを選択 → 「編集」で、以下のように「trading」というネットワークタグを設定します。  
 <img src="./images/setup_xrdp_security_1.png" width="480px">  
