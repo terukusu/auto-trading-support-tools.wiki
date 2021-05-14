@@ -45,7 +45,7 @@ $ gcloud compute ssh --ssh-flag="-L13389:localhost:3389" <ユーザー名>@trade
 
 **【Macの場合】**  
 「Microsoft Remote Desktop」を起動。  
-接続先は「localhost:13389」
+接続先は「localhost:13389」  
 <img src="./images/setup_xrdp_client_mac_1.png" width="280px">
 
 パスワードはVNC Serverへの接続パスワード(デフォルトでは「123123」)  
@@ -55,12 +55,12 @@ $ gcloud compute ssh --ssh-flag="-L13389:localhost:3389" <ユーザー名>@trade
 <img src="./images/setup_xrdp_client_mac_3.png" width="280px">  
 
 
-※ 切断するときはこの「リモートデスクトップ接続」のウィンドウを閉じればOK。
+※ 切断するときはこの「Microsoft Remote Desktop」のウィンドウを閉じればOK。
 
 
 **【Windowsの場合】**  
 「リモートデスクトップ接続」を起動。  
-接続先は「localhost:13389」
+接続先は「localhost:13389」  
 <img src="./images/setup_xrdp_client_win_1.png" width="280px">  
 
 パスワードはVNC Serverへの接続パスワード(デフォルトでは「123123」)  
