@@ -47,6 +47,7 @@ VMインスタンスのGUIに接続した上で、以下を行う。
 1. スクリーンセイバーオフ。左下メニューから「設定」→「Screensaver」でModeを「Disable Screen Saver」に設定する。  
 これを設定しないとデスクトップのスクショレポートが全部スクリーンセーバーのスクショになってしまいます。  
 <img src="./images/setup_lxde_4.png" width="280px">
+
 2. Polkit agent オフ。左下メニューから「設定」→「Lxsessionのデフォルトのアプリケーション」→「Core application」で `Polkit agent` の項目を空欄にする。  
 これを設定しないと再起動するたびにエラーダイアログが表示されます(特に害は無いですが)。  
 <img src="./images/setup_lxde_5.png" width="280px">  
