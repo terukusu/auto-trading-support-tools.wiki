@@ -34,7 +34,7 @@ $ sudo systemctl restart xrdp
 ```
 
 ### ローカルマシンから RDP を使ってVMインスタンスの GUI に接続する
-Windowsなら「リモートデスクトップ接続」、Macなら「Microsoft Remote Desktop(App Storeからインストール可能)」を使って接続できます。
+RDPクライアント(Windowsなら「リモートデスクトップ接続」、Macなら「Microsoft Remote Desktop(App Storeからインストール可能)」)を使って接続できます。
 1. ターミナルでVMインスタンスへSSHログイン
 ```
 $ gcloud compute ssh --ssh-flag="-L13389:localhost:3389" <ユーザー名>@tradevm ← これはローカルマシンで実行
@@ -74,9 +74,17 @@ $ gcloud compute ssh --ssh-flag="-L13389:localhost:3389" <ユーザー名>@trade
 
 
 ### セキュリティ対策
-GCPを使用している場合は、以下の画面でRDP接続を許可している項目がもし有れば削除しておきましょう。VMを悪意のある第三者に乗っ取られてしまうので。この項目を削除してもこのページで紹介しているSSHを介しての接続には影響は有りません。  
-<img src="./images/setup_xrdp_security.png" width="640px">  
+GCPを使用している場合は、標準でRDP接続を許可してあるので自動売買用のVMが乗っ取られる可能性が高いです。このページで紹介しているSSHを介してのRDP以外は拒否するように設定しておきましょう。
 
+1. [GCPコンソール](https://console.cloud.google.com/)の「Comput Engine」→ VMインスタンスを選択 → 「編集」で、以下のように「trading」というネットワークタグを設定します。  
+<img src="./images/setup_xrdp_security_1.png" width="480px">  
+
+
+2.  [GCPコンソール](https://console.cloud.google.com/)の「VPCネットワーク」→「ファイアウォール」→「ファイアウォールルールを作成」で以下の通りのルールを作成します。(自動売買ようのVMに直接のRDP接続は拒否するというルール)  
+<img src="./images/setup_xrdp_security_2.png" width="640px">  
+
+3. 確認する  
+RDPクライアントで、接続先に外部IPだけを指定しても接続失敗することと、このページの手順では接続できることを確認しておきましょう。
 
 
 ---
