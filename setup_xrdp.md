@@ -87,7 +87,7 @@ GCPを使用している場合は、標準でRDP接続を許可してあるの�
 <img src="./images/setup_xrdp_security_2.png" width="640px">  
 
 3. 確認する  
-RDPクライアントで、接続先に外部IP(後述)だけを指定しても接続失敗することと、このページの手順では接続できることを確認しておきましょう。
+RDPクライアントで、接続先に外部IP(後述)だけを指定しても接続が拒否されることと、このページの手順では接続できることを確認しておきましょう。
 * VMインスタンスの外部IPは[Google Compute Engine のコンソール](https://console.cloud.google.com/compute/instances)の「外部IP」の部分に表示されています。  
 <img src="./images/remote35.png" width="250px" />  
 
