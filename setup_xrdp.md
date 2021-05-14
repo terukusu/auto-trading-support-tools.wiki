@@ -52,7 +52,7 @@ $ gcloud compute ssh --ssh-flag="-L13389:localhost:3389" <ユーザー名>@trade
 <img src="./images/setup_xrdp_client_mac_2.png" width="280px">  
 
 接続が成功すると以下のうような画面になります。（メニューバーの「Window」から 「Fit to window」を選ぶとこのようにWindowsサイズに合わせて拡縮表示されます。）  
-<img src="./images/setup_xrdp_client_mac_3.png" width="280px">  
+<img src="./images/setup_xrdp_client_mac_3.png" width="480px">  
 
 
 ※ 切断するときはこの「Microsoft Remote Desktop」のウィンドウを閉じればOK。
@@ -67,10 +67,17 @@ $ gcloud compute ssh --ssh-flag="-L13389:localhost:3389" <ユーザー名>@trade
 <img src="./images/setup_xrdp_client_win_2.png" width="280px">  
 
 接続が成功すると以下のうような画面になります。  
-<img src="./images/setup_xrdp_client_win_3.png" width="280px">  
+<img src="./images/setup_xrdp_client_win_3.png" width="480px">  
 
 
 ※ 切断するときはこの「リモートデスクトップ接続」のウィンドウを閉じればOK。
+
+
+### セキュリティ対策
+GCPを使用している場合は、以下の画面でRDP接続を許可している項目がもし有れば削除しておきましょう。VMを悪意のある第三者に乗っ取られてしまうので。この項目を削除してもこのページで紹介しているSSHを介しての接続には影響は有りません。  
+<img src="./images/setup_xrdp_security.png" width="640px">  
+
+
 
 ---
 [Topへ戻る](./Home)
