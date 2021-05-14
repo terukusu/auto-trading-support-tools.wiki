@@ -80,7 +80,7 @@ alternative x-window-manager (/usr/bin/x-window-manager を提供) には 3 個�
 現在の選択 [*] を保持するには <Enter>、さもなければ選択肢の番号のキーを押してください:
 ```
 
-### ウィンドウマネージャをwm2(ATST標準)に戻す(Openbox)
+### ウィンドウマネージャをATST標準(wm2)に戻す
 ↑の手順で、wm2 を選択する
 
 
