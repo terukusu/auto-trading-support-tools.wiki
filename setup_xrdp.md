@@ -40,8 +40,11 @@ RDPクライアント(Windowsなら「リモートデスクトップ接続」、
 $ gcloud compute ssh --ssh-flag="-L13389:localhost:3389" <ユーザー名>@tradevm ← これはローカルマシンで実行
 ```
 
+* XRDPを使用する場合は「`--ssh-flag="-L13389:localhost:3389"`」をつけて接続する必要が有ります
+* vncserverと両方を使用する場合は「`--ssh-flag="-L5901:localhost:5901 -L13389:localhost:3389"`」でOK
+
+
 2. RDPクライアントを使用してVMインスタンスへ接続する
-接続先に「localhost:13389」を指定して接続する。ユーザー名はVMインスタンスのユーザー名、パスワードはVNC Serverへの接続パスワード(デフォルトでは「123123」)
 
 **【Macの場合】**  
 「Microsoft Remote Desktop」を起動。  
@@ -51,7 +54,7 @@ $ gcloud compute ssh --ssh-flag="-L13389:localhost:3389" <ユーザー名>@trade
 パスワードはVNC Serverへの接続パスワード(デフォルトでは「123123」)  
 <img src="./images/setup_xrdp_client_mac_2.png" width="280px">  
 
-接続が成功すると以下のうような画面になります。（メニューバーの「Window」から 「Fit to window」を選ぶとこのようにWindowsサイズに合わせて拡縮表示されます。）  
+接続が成功すると以下のうような画面になります。（メニューバーの「Window」から 「Fit to window」を選ぶとこのようにウィンドウサイズに合わせて拡縮表示されます。）  
 <img src="./images/setup_xrdp_client_mac_3.png" width="480px">  
 
 
