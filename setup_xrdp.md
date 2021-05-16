@@ -37,11 +37,11 @@ $ sudo systemctl restart xrdp
 RDPクライアント(Windowsなら「リモートデスクトップ接続」、Macなら「Microsoft Remote Desktop(App Storeからインストール可能)」)を使って接続できます。
 1. ターミナルでVMインスタンスへSSHログイン
 ```
-$ gcloud compute ssh --ssh-flag="-L13389:localhost:3389" <ユーザー名>@tradevm ← これはローカルマシンで実行
+$ gcloud compute ssh --ssh-flag="-L 13389:localhost:3389" <ユーザー名>@tradevm ← これはローカルマシンで実行
 ```
 
-* RDPを使用する場合は「`--ssh-flag="-L13389:localhost:3389"`」をつけて接続する必要が有ります
-* VNCクライアントと両方を使用する場合は「`--ssh-flag="-L5901:localhost:5901 -L13389:localhost:3389"`」でOK
+* RDPを使用する場合は「`--ssh-flag="-L 13389:localhost:3389"`」をつけて接続する必要が有ります
+* VNCクライアントと両方を使用する場合は「`--ssh-flag="-L 5901:localhost:5901 -L 13389:localhost:3389"`」でOK
 
 
 2. RDPクライアントを使用してVMインスタンスへ接続する

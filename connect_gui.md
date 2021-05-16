@@ -10,10 +10,10 @@
 
 ターミナルでVMインスタンスへSSHログイン
 ```
-$ gcloud compute ssh --ssh-flag="-L5901:localhost:5901" <ユーザー名>@tradevm ← これはローカルマシンで実行
+$ gcloud compute ssh --ssh-flag="-L 5901:localhost:5901" <ユーザー名>@tradevm ← これはローカルマシンで実行
 ```
 
-※ GUIを使用する場合は「--ssh-flag="-L5901:localhost:5901"」をつけて接続する必要が有ります。
+※ GUIを使用する場合は「--ssh-flag="-L 5901:localhost:5901"」をつけて接続する必要が有ります。
 
 以下を実行してGUIが起動していることを確認する。
 ```
