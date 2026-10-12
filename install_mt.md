@@ -20,7 +20,7 @@ MetaTrader には 4 と 5 が有りますが、ここではまだ大勢を占め
 GUIに接続するとこのような画面が表示されています。  
 <img src="./images/remote9.png" width="480px">  
 
-* この MT4 は MetaTrader の開発元が MT4 の配布を終了しているためFXブローカー(LandFX)からダウンロードしたものですが、他の任意のFXブローカーの口座を扱えるので問題ありせん
+* この MT4 は MetaTrader の開発元が MT4 の配布を終了しているためFXブローカー(Land Prime、旧LandFX)からダウンロードしたものですが、他の任意のFXブローカーの口座を扱えるので問題ありせん
 
 
 「次へ」や「完了」をクリックして進めてインストールを完了する  
@@ -113,7 +113,7 @@ $ ~/auto-trading-support-tools-master/minimize_mt.sh
 
 7. SSHログインしているターミナルから以下を実行して MetaTrader を起動
 ```
-$ ~/auto-trading-support-tools-master/mtctl.sh start land-fx
+$ ~/auto-trading-support-tools-master/mtctl.sh start "Land Prime"
 ```
 <img src="./images/remote17.png" width="480px" />  
 

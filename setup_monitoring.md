@@ -43,8 +43,8 @@ PATH="/path/to/the/atst_home:/bin:/usr/bin:/usr/local/bin" ← /path/to/the... �
 
 # List of MetaTrader which should be Monitored.
 # It consists of space separated, single quoted MetaTrader name.
-# ex. "('Land-FX' 'MetaTrader 5' 'MetaTrader 4')"
-TARGET="('Land-FX')"
+# ex. "('Land Prime' 'MetaTrader 5' 'MetaTrader 4')"
+TARGET="('Land Prime')"
 
 0 9 * * * check_daily.sh
 * * * * * check_reboot.sh
@@ -80,26 +80,26 @@ $ sudo reboot
 #### MetaTrader のクラッシュ検知を確認する
 もういちどVMインスタンスへSSHログインしてターミナルから以下を実行
 ```
-$  ~/auto-trading-support-tools-master/mtctl.sh status land-fx
+$  ~/auto-trading-support-tools-master/mtctl.sh status "Land Prime"
 ```
 ↓ 実行結果。今はMetaTraderが動いているはずなので、このように一覧に表示されるはず。
 ```
-status=running, pid=1257, name=land-fx
+status=running, pid=1257, name=Land Prime
 ```
 
 以下を実行して MetaTrader を終了する。
 ```
-~/auto-trading-support-tools-master/mtctl.sh stop land-fx
+~/auto-trading-support-tools-master/mtctl.sh stop "Land Prime"
 ```
 
 
 MetaTrader が終了していることを確認する。
 ```
-~/auto-trading-support-tools-master/mtctl.sh status land-fx
+~/auto-trading-support-tools-master/mtctl.sh status "Land Prime"
 ```
 ↓ 実行結果。status=stopped となり終了していることを確認する。
 ```
-status=stopped, pid= -, name=land-fx
+status=stopped, pid= -, name=Land Prime
 ```
 
 
@@ -109,7 +109,7 @@ status=stopped, pid= -, name=land-fx
 
 確認が終わったらまたMetaTraderを起動しておく。一分程度で MetaTrader 再開の通知が来ます。
 ```
-~/auto-trading-support-tools-master/mtctl.sh start land-fx
+~/auto-trading-support-tools-master/mtctl.sh start "Land Prime"
 ```
 
 
