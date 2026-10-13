@@ -1,12 +1,11 @@
 # LINE への通知設定(VM 側)
 
 ## 概要
-auto-trading-support-tools は管理者(あなた)が LINE で通知を受け取るように作られています。  
-LINE への通知には LINE Notify という機能を利用します(無料)。通知を送るためにはトークンが必要になります。
-ここでは取得したトークンをどの様に auto-trading-support-tools に設定するのかを説明します。
+auto-trading-support-tools は管理者(あなた)が LINE で通知を受け取るように作られています。
+ここでは「[LINE への通知設定(LINE 側)](create_line_token)」で用意したチャネルアクセストークンとユーザー ID を auto-trading-support-tools に設定します。
 
 ## 準備
-*  「[LINE への通知設定(LINE 側)](create_line_token)」を参考にトークンを発行しておく
+* 「[LINE への通知設定(LINE 側)](create_line_token)」の手順で、チャネルアクセストークン(長期)とあなたのユーザー ID を用意し、公式アカウントを友だちに追加しておく
 
 
 ## 手順
@@ -16,28 +15,27 @@ VMインスタンスにSSHログインしたターミナルで以下を実行す
 $ ~/auto-trading-support-tools-master/setup_line.sh
 ```
 
-↓この様に表示されるので トークンを入力してエンターキーを押下する。
+↓この様に表示されるので、チャネルアクセストークンを貼り付けてエンターキーを押下する。
 ```
-LINE トークンを入力してください。43文字の文字列です。例：n3DganilkwSjpi....
-
->
+LINE Messaging API のチャネルアクセストークン(長期)を入力してください。
+(LINE Notify のトークンは使えません。手順は Wiki の「LINE への通知設定(LINE 側)」を参照)
 ```
 
+↓続けてユーザー ID を貼り付けてエンターキーを押下する。
+```
+LINE の送信先 ID (あなたのユーザー ID。U で始まる文字列。グループに送る場合はグループ ID) を入力してください。
+```
 
 ↓この様に聞かれるので「y」と入力してエンターキーを押下する。
 ```
 LINE通知の設定が完了しました。テストメッセージを送信しますか？[Y/n]
-
->
 ```
 
+ほぼリアルタイムで、公式アカウントから「【サーバー名】Hello!」というメッセージが LINE に届く。
 
-ほぼリアルタイムで以下のように LINE にメッセージが届く  
-<img src="./images/line_notify_5.png" width="280px" />  
+「失敗しました」と表示された場合は、トークンとユーザー ID の貼り間違い、公式アカウントを友だちに追加していないこと、を確認して設定をやり直す。失敗の詳細は `~/.atst/line_error.log` に記録されている。
 
-
-ターミナル画面は↓こうなっているはず
-<img src="./images/line_notify_6.png" width="480px" />  
+入力した値は `~/.atst/.line_token` と `~/.atst/.line_id` に保存される(本人だけが読める権限)。
 
 ## 次のステップ
 * [再起動やMT4/5の監視を設定](setup_monitoring)
