@@ -30,7 +30,7 @@ VPS の停止・ネットワークの停止に加えて、cron(定期実行)が�
     * この URL を知っている人は誰でも「生きている」と送れてしまうので、人に見せない
 
 4. 通知先を確認する。初期状態で登録したメールアドレスに通知が届く
-    * 「Integrations」から他の通知先(スマートフォンのアプリなど)も追加できる
+    * 他の通知と同じく LINE で受け取りたい場合は、下の「LINE で通知を受け取る」を設定する
 
 ### VPS からハートビートを送る
 1. VPS へ SSH ログインし、`~/.atst/config` を開いて `ATST_HEARTBEAT_URL=` の行にコピーした URL を書く(行が無ければ追加する)
@@ -53,8 +53,39 @@ $ crontab -l | grep heartbeat
 4. Healthchecks.io の画面で、その監視が「up」になり、最終アクセス時刻が 1 分ごとに更新されることを確認する
 
 
+### LINE で通知を受け取る(推奨)
+Healthchecks.io の Webhook 機能を使い、異常時に LINE Messaging API を直接呼び出します。auto-trading-support-tools の他の通知と同じ公式アカウントから届きます。
+
+準備: 「[LINE への通知設定(LINE 側)](create_line_token)」で用意したチャネルアクセストークンとユーザー ID。
+
+1. Healthchecks.io の「Integrations」で「Webhook」を追加する
+
+2. 「Execute when a check goes **down**」の欄を次のように設定する
+    * Method: `POST`
+    * URL: `https://api.line.me/v2/bot/message/push`
+    * Request Body:
+    ```
+    {"to":"<あなたのユーザー ID>","messages":[{"type":"text","text":"【発生】外形監視: $NAME からの生存通知が途絶えました。VPS かネットワークが止まっている可能性が有ります。"}]}
+    ```
+    * Request Headers:
+    ```
+    Authorization: Bearer <チャネルアクセストークン>
+    Content-Type: application/json
+    ```
+
+3. 「Execute when a check goes **up**」の欄も同じ Method・URL・Headers にし、Request Body の文面だけ変える
+    ```
+    {"to":"<あなたのユーザー ID>","messages":[{"type":"text","text":"【復帰】外形監視: $NAME からの生存通知が再開しました。"}]}
+    ```
+
+4. 保存し、監視(Check)の通知先としてこの Webhook が有効になっていることを確認する
+
+※ `$NAME` は監視(Check)の名前に置き換わる。名前に `"` を使わないこと。
+※ この方法ではチャネルアクセストークンを Healthchecks.io に預けることになる。
+※ この通知も LINE の月 200 通に数えられる(停止と復帰で 2 通)。
+
 ### 通知のテスト(任意)
-`crontab -e` で `heartbeat.sh` の行の先頭に `#` を付けて保存し、Period + Grace Time(上の設定なら 4 分程度)待つとメールが届きます。確認したら `#` を外して元に戻してください。元に戻ると「up」に戻った通知も届きます。
+`crontab -e` で `heartbeat.sh` の行の先頭に `#` を付けて保存し、Period + Grace Time(上の設定なら 4 分程度)待つとメール(LINE を設定した場合は LINE にも)が届きます。確認したら `#` を外して元に戻してください。元に戻ると「up」に戻った通知も届きます。
 
 
 ---
