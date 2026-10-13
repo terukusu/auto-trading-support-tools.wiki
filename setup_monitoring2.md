@@ -48,7 +48,7 @@ $ ~/auto-trading-support-tools-master/mtctl.sh monitor "Land Prime"
 7. ↓ そうするとこのように表示されるので、しばらく眺めて15秒毎に一行ずつ増えていっていることを確認する。 確認したら Ctrl + C で終了する。
 ```
 =================================
-loading monitoring data from file: /home/teru/.wine/drive_c/Program Files/Land Prime MetaTrader 4 Terminal/MQL4/Files/terminal_monitoring.csv
+loading monitoring data from file: /home/teru/.wine/drive_c/Program Files (x86)/Land Prime MetaTrader 4 Terminal/MQL4/Files/terminal_monitoring.csv
 press Ctrl+c to stop.
 =================================
 1555231930,1555113299,111.998,112.027,29,139193,0.0100,USDJPY
