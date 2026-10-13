@@ -21,6 +21,8 @@
 $ ~/auto-trading-support-tools-master/setup_monitoring_ea.sh
 ```
 
+※ MetaTrader を一度起動してから実行すること。MetaTrader を `Program Files` 配下にインストールした場合、EA やファイルの置き場所 (データフォルダ) は `~/.wine/drive_c/users/<ユーザー名>/AppData/Roaming/MetaQuotes/Terminal/<英数字>/` になり、これは初回起動時に作られる。`setup_monitoring_ea.sh` はこのデータフォルダを自動で探して EA を置く。どこに置いたかは `Installing TerminalMonitoring EA to ...` の行で確認できる。
+
 
 2. MetaTrader の左上の「気配値表示」から通貨ペアを右クリック→「チャートを表示」を選んで、もう一つチャートを表示する。
 売買用のチャートと同じ通貨ペア同じ時間枠にしておくのがオススメ。
@@ -48,7 +50,7 @@ $ ~/auto-trading-support-tools-master/mtctl.sh monitor "Land Prime"
 7. ↓ そうするとこのように表示されるので、しばらく眺めて15秒毎に一行ずつ増えていっていることを確認する。 確認したら Ctrl + C で終了する。
 ```
 =================================
-loading monitoring data from file: /home/teru/.wine/drive_c/Program Files (x86)/Land Prime MetaTrader 4 Terminal/MQL4/Files/terminal_monitoring.csv
+loading monitoring data from file: /home/teru/.wine/drive_c/users/teru/AppData/Roaming/MetaQuotes/Terminal/08F111B16FBF5B7D8F28A7E408EE9C4B/MQL4/Files/terminal_monitoring.csv
 press Ctrl+c to stop.
 =================================
 1555231930,1555113299,111.998,112.027,29,139193,0.0100,USDJPY
