@@ -85,7 +85,7 @@ MetaTraderのクラッシュやサーバーの予期せぬ再起動を検知し�
 [<img src="./images/install_thumb.png" width="280px">](https://youtu.be/6kdOmCvU9ZU)
 
 ### おまけ
-* [Stackdriver で外側からの監視](./setup_stackdriver)
+* [外側からの監視(ハートビート)](./setup_heartbeat)
     * サーバーそのものやネットワークのダウンを検知する
 * 不正アクセス防止のところは GCP がよしなにやってくれてるので気にしなくてOK
     * 他の格安VPSの場合はちゃんとしないと驚くほど攻撃を受けるので注意。 [設定例](./setup_iptables)

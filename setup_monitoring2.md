@@ -74,7 +74,7 @@ press Ctrl+c to stop.
 
 
 # 次のステップ
-* [外側からの監視の設定](./setup_stackdriver)
+* [外側からの監視の設定](./setup_heartbeat)
 
 ---
 [Topへ戻る](./Home)
