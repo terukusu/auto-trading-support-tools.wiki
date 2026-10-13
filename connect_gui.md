@@ -15,6 +15,15 @@ $ gcloud compute ssh --ssh-flag="-L 5901:localhost:5901" <ユーザー名>@trade
 
 ※ GUIを使用する場合は「--ssh-flag="-L 5901:localhost:5901"」をつけて接続する必要が有ります。
 
+Google Cloud 以外の一般的な VPS の場合は、ssh コマンドに `-L 5901:localhost:5901` を付けて接続します。
+```
+$ ssh -L 5901:localhost:5901 <ユーザー名>@<IPアドレス> ← これはローカルマシンで実行
+or
+$ ssh -p <ポート> -L 5901:localhost:5901 <ユーザー名>@<IPアドレス> ← ポートが22じゃない場合
+```
+
+* VNC サーバーは安全のため VPS の外からは直接つながらない設定(localhost のみ)になっています。必ずこの SSH 経由(ポート転送)で接続してください
+
 以下を実行してGUIが起動していることを確認する。
 ```
 $ ~/auto-trading-support-tools-master/vnc_status.sh
@@ -41,7 +50,7 @@ Mac なら画面右上の「虫めがねアイコン」→「画面共有.app」
 <img src="./images/remote2.png" width="480px">
 
 
-パスワードにデフォルトパスワードの「123123」と入力して、「接続」をクリック  
+パスワードにデフォルトパスワードの「123123」と入力して、「接続」をクリック(パスワードは後で `vncpasswd` コマンドで変更してください)  
 <img src="./images/remote3.png" width="480px">
 
 

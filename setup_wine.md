@@ -4,49 +4,46 @@
 
 Windows アプリを Linux 上で動かすために [Wine](https://www.winehq.org/) というパッケージを設定する。
 
+**通常はこのページの作業は不要です。** 「[自動売買に必要なものをインストール](install_misc)」が以下をすべて自動で行います。
 
-## 手順
-SSHログインしたターミナルで以下を実行
+Wine の環境を作り直したい場合も、まずは [インストール](install_misc) をもう一度実行し、`Delete it and reinitialize? ... (y/N)` に `y` と答えるのが簡単です。以下はそれを手動で行う場合の手順です。
+
+* Wine(WineHQ の stable 版、10 系に固定)のインストール
+* Wine の環境(`~/.wine`、64bit)の作成
+* 日本語フォントの設定
+
+## 手動で作り直す手順
+
+※ 作り直すと `~/.wine` の中の MetaTrader・口座設定・EA はすべて消えます。
+
+1. MetaTrader を止めて、古い環境を消す
 ```
-$ wineboot
-```
-
-<img src="./images/remote5.png" width="480px">
-
-* エラーメッセージが表示されるが、クラッシュしない限り問題ないので気にしなくてOK  
-
-
-wine-mono と Gecko のインストールを求められるので、「インストール」を選んでインストールする。終わったらウィンドウが自動的に消えるが、それでOK  
-<img src="./images/remote6.png" width="480px">
-
-
-Wineの日本語フォントの設定  
-SSH ログインしたターミナル上で以下を入力しエンターキー。
-
-```
-$ cat >>  ~/.wine/user.reg
+$ ~/auto-trading-support-tools-master/mtctl.sh stop "Land Prime"
+$ wineserver -k
+$ rm -rf ~/.wine
 ```
 
-続けて以下を入力してエンターキーを押してから 「Ctrl + c」
-
+2. 環境を作る(画面を出さずに実行する)
 ```
-[Software\\Wine\\Fonts\\Replacements]
-"MS Gothic"="VL Gothic"
-"MS PGothic"="VL PGothic"
-"MS Sans Serif"="VL PGothic"
-"MS Shell Dlg"="VL Gothic"
-"MS UI Gothic"="VL PGothic"
-"Tahoma"="VL PGothic"
-"\xff2d\xff33 \x30b4\x30b7\x30c3\x30af"="VL Gothic"
-"\xff2d\xff33 \xff30\x30b4\x30b7\x30c3\x30af"="VL PGothic"
+$ WINEARCH=win64 WINEDLLOVERRIDES="mscoree=;mshtml=" DISPLAY= wineboot -i
+$ wineserver -w
 ```
 
-ターミナルは↓はこうなっているはず。  
-<img src="./images/remote7.png" width="480px">
+* Wine-Mono(.NET)と Wine-Gecko(内蔵 IE)は MetaTrader には不要なので入れません。`WINEDLLOVERRIDES` でインストールの問い合わせを止めています
+* エラーメッセージが表示されることがあるが、最後まで終われば問題ない
 
+旧版のこのツールでインストールした環境では `~/.bash_profile` に `export WINEARCH=win32` が残っていて、64bit の環境が使えません。書き換えてから一度ログインし直してください。
+```
+$ sed -i 's/^export WINEARCH=.*/export WINEARCH=win64/' ~/.bash_profile
+$ exit ← 一旦切断して、もう一度 SSH ログインする
+```
 
-Wineの日本語表示を確認  
-ターミナル上で以下を実行
+3. 日本語フォントの設定を追加する
+```
+$ cat ~/auto-trading-support-tools-master/templates/font_replace.reg >> ~/.wine/user.reg
+```
+
+4. 日本語表示を確認する(VNC で GUI に接続した状態で)
 ```
 $ winecfg
 ```
@@ -54,8 +51,10 @@ $ winecfg
 <img src="./images/remote8.png" width="480px">  
 確認できたら、「OK」をクリックして終了する。
 
-
-ここまでで GUI の設定は完了。Windowsアプリを動かす準備ができました。
+この後は MT4 のインストーラを起動し直して、「[MetaTrader をインストール・設定](install_mt)」の手順でインストールしてください。
+```
+$ DISPLAY=:1 wine ~/.cache/wine/landprime4setup.exe &
+```
 
 ---
 [Topへ戻る](./Home)

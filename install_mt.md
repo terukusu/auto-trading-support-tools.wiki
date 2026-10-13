@@ -130,6 +130,8 @@ VMインスタンスへSSHログインしたターミナル上で以下を実行
 $ wget 'https://download.mql5.com/cdn/web/metaquotes.software.corp/mt5/mt5setup.exe'
 $ wine mt5setup.exe
 ```
+
+* Wine 11 系ではインストーラが起動しないとの報告があります(MT4 と同じ問題)。このツールでインストールした環境なら Wine は 10 系に固定されているので問題ありません
 <img src="./images/remote26.png" width="480px">  
 
 
