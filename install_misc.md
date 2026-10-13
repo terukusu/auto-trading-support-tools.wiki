@@ -56,7 +56,7 @@ $ exit ← これを打ち込んで一旦切断する。日本語表示等の設
 
 * `[ NG ]` の行が有る場合や、途中で `[error]` と表示されて止まった場合は失敗です。表示されている理由を確認して対処し、もう一度同じコマンドを実行してください(何度実行しても問題ありません)
     * 例: `MetaTrader installer: exited right after start` → Wine が対応版(10 系)でない
-    * 2 回目以降の実行では、ダウンロードしたファイルの上書きを `replace ...? [y]es, [n]o, [A]ll, [N]one, [r]ename:` と聞かれるので `A` を入力してください(`n` だと古いスクリプトのまま動きます)
+    * 再実行するとダウンロードしたツールは最新版で上書きされます
 * `[note] A reboot is recommended` と表示された場合は、MetaTrader で取引していないタイミングで `sudo reboot` してください
 * 既に `~/.wine` が有る(MetaTrader をインストール済み)場合は、途中で `Delete it and reinitialize? Installed MetaTrader, account settings and EAs in it will be LOST. (y/N)` と聞かれます
     * そのまま Enter(既定の N)で、消さずにそのまま使います
