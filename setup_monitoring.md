@@ -105,7 +105,7 @@ status=stopped, pid= -, name=Land Prime
 ```
 
 
-1分毎に MetaTrader が動いているかチェックされるので、1分程度で  MetaTrader が動いていない旨の通知がLINEに届く  
+1分毎に MetaTrader が動いているかチェックされるので、1分程度で  MetaTrader が動いていない旨の通知がLINEに届く(同じ回の通知をまとめて送るため、数十秒遅れることがある)  
 <img src="./images/remote29.png" width="280px">  
 
 

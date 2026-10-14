@@ -69,6 +69,8 @@ press Ctrl+c to stop.
 * check_price.sh ← 値動き異常
 * check_spread.sh ← スプレッド異常
 
+同じ回に起きた異常・復帰の通知は 1 通にまとめて送るため、通知が数十秒ほど遅れることがあります。ポジションの新規・決済(約定)の通知はまとめず、すぐに届きます。
+
 ※ 以前のバージョンで cron を設定した場合は、これらが `wrapper.sh "$TARGET" check_*.sh` の個別の行になっています。そのままでも動きます。新しい形式へ移行する場合は [README の「既存の crontab からの移行」](https://github.com/terukusu/auto-trading-support-tools#既存の-crontab-からの移行) を参照してください。
 
 
