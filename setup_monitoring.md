@@ -21,7 +21,7 @@ VMインスタンスへSSHログインしたターミナルから以下を実行
 $ ~/auto-trading-support-tools-master/setup_cron.sh
 ```
 
-この設定をすると以下の定期的なチェックがスケジュールされます
+この設定をすると以下の定期的なチェックがスケジュールされます(毎分のチェックは `check_all.sh` の 1 行がまとめて実行します)
 * 1分毎に再起動したかどうかを確認
 * 1分毎に MetaTrader がクラッシュしていないかどうかを確認
 * 毎朝8時半にデスクトップ等のVMインスタンスの様子を画像で通知
@@ -41,25 +41,27 @@ $ crontab -l
 MAILTO=""
 PATH="/path/to/the/atst_home:/bin:/usr/bin:/usr/local/bin" ← /path/to/the... の部分は大抵 /home/<ユーザー名>/auto-trading..... となっているはず
 
-# List of MetaTrader which should be Monitored.
-# It consists of space separated, single quoted MetaTrader name.
-# ex. "('Land Prime' 'MetaTrader 5' 'MetaTrader 4')"
-TARGET="('Land Prime')"
-
 0 9 * * * check_daily.sh
-* * * * * check_reboot.sh
+* * * * * check_all.sh
 
-@reboot    wrapper.sh                  "$TARGET" mtctl.sh start
-30 6 * * * wrapper.sh                  "$TARGET" truncate_monitoring.sh
-30 8 * * * wrapper.sh                  "$TARGET" report_image.sh
-*  * * * * sleep 10; wrapper.sh        "$TARGET" check_order.sh
-*  * * * * sleep 40; wrapper.sh        "$TARGET" check_order.sh
-*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_monitoring.sh
-*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_process.sh
-*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_ping.sh
-*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_price.sh
-*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_spread.sh
+@reboot    run_with_targets.sh mtctl.sh start
+30 6 * * * run_with_targets.sh truncate_monitoring.sh
+30 8 * * * run_with_targets.sh report_image.sh
 ```
+
+
+### 監視する MetaTrader を設定ファイルに書く
+監視する MetaTrader の名前は、crontab ではなく `~/.atst/config` に書きます。
+VMインスタンスへSSHログインしたターミナルで `~/.atst/config` を開き、**ファイルの末尾に** 次の 1 行を追記してください。
+```
+ATST_TARGETS=('Land Prime')
+```
+
+* 「Land Prime」の部分は MT4/5 をインストールしたフォルダ名の先頭の一部(前方一致)。複数指定もできます。例: `ATST_TARGETS=('Land Prime' 'MetaTrader 5' 'MetaTrader 4')`
+* 先頭や途中に書くと、書き間違えたときにそれより後の設定(LINE の設定など)が読まれず、通知も届かなくなります。必ず末尾に書いてください。
+* 未設定のままだと、LINE に「監視対象が設定されていません」と通知が届き、再起動時の MT4/5 の自動起動も動きません。
+
+※ 以前のバージョンで cron を設定した場合(`TARGET=` や `wrapper.sh` の行がある crontab)も、そのまま動きます。新しい形式へ移行する場合は [README の「既存の crontab からの移行」](https://github.com/terukusu/auto-trading-support-tools#既存の-crontab-からの移行) を参照してください。
 
 
 ### 監視が機能しているか確認する

@@ -6,7 +6,7 @@ VPS の内側でいくら監視していても、VPS そのものやネットワ
 
 ここでは「ハートビート」という方式を使います。
 
-* VPS が 1 分ごとに外部の監視サービスへ「生きています」とアクセスする(`heartbeat.sh`)
+* VPS が 1 分ごとに外部の監視サービスへ「生きています」とアクセスする(`heartbeat.sh`。`check_all.sh` が毎分の監視の最後に実行する)
 * アクセスが一定時間途絶えたら、監視サービスがメールなどで通知する
 
 VPS の停止・ネットワークの停止に加えて、cron(定期実行)が止まった場合も検知できます。どの VPS でも使えます。
@@ -23,7 +23,8 @@ VPS の停止・ネットワークの停止に加えて、cron(定期実行)が�
 
 2. 監視(Check)を追加し、以下のように設定する
     * Period(アクセスの間隔): 1 分
-    * Grace Time(遅れの許容): 3 分 程度
+    * Grace Time(遅れの許容): 3 分 以上(3 分が下限)
+        * ハートビートは毎分の監視(`check_all.sh`)の最後に送るため、他のチェックに時間がかかると送信が遅れることが有ります
         * 短いほど早く気づけるが、一時的なネットワークの遅れでも通知が来やすくなる
 
 3. 表示される Ping URL(`https://hc-ping.com/` で始まる URL)をコピーする
@@ -43,12 +44,14 @@ ATST_HEARTBEAT_URL=https://hc-ping.com/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 $ ~/auto-trading-support-tools-master/heartbeat.sh
 ```
 
-3. crontab に `heartbeat.sh` の行が有ることを確認する
+3. crontab に `check_all.sh` の行が有ることを確認する
 ```
-$ crontab -l | grep heartbeat
-* * * * * heartbeat.sh
+$ crontab -l | grep check_all
+* * * * * check_all.sh
 ```
-* 無い場合(以前のバージョンで cron を設定した場合)は `crontab -e` で `check_reboot.sh` の行の下に `* * * * * heartbeat.sh` を追加する
+* 新しい形式では `heartbeat.sh` の行は無く、`check_all.sh` が毎分の監視の最後にハートビートを送ります
+* 以前のバージョンで cron を設定した場合(`heartbeat.sh` の行がある)は、その行のままで動きます。`heartbeat.sh` の行が無い場合は `crontab -e` で `check_reboot.sh` の行の下に `* * * * * heartbeat.sh` を追加してください
+* 新しい形式へ移行する場合は [README の「既存の crontab からの移行」](https://github.com/terukusu/auto-trading-support-tools#既存の-crontab-からの移行) を参照してください
 
 4. Healthchecks.io の画面で、その監視が「up」になり、最終アクセス時刻が 1 分ごとに更新されることを確認する
 
@@ -85,7 +88,11 @@ Healthchecks.io の Webhook 機能を使い、異常時に LINE Messaging API �
 ※ この通知も LINE の月 200 通に数えられる(停止と復帰で 2 通)。
 
 ### 通知のテスト(任意)
-`crontab -e` で `heartbeat.sh` の行の先頭に `#` を付けて保存し、Period + Grace Time(上の設定なら 4 分程度)待つとメール(LINE を設定した場合は LINE にも)が届きます。確認したら `#` を外して元に戻してください。元に戻ると「up」に戻った通知も届きます。
+ハートビートの送信を一時的に止め、Period + Grace Time(上の設定なら 4 分程度)待つとメール(LINE を設定した場合は LINE にも)が届きます。確認したら元に戻してください。元に戻ると「up」に戻った通知も届きます。
+
+* 新しい形式(`check_all.sh`)の場合: `~/.atst/config` の `ATST_HEARTBEAT_URL=` の行の先頭に `#` を付けて保存します(送信が止まります)。確認したら `#` を外して元に戻してください。
+    * `crontab -e` で `check_all.sh` の行をコメントアウトする方法でも止められますが、他の毎分の監視も止まるので、短時間で必ず元に戻してください。
+* 旧形式(`heartbeat.sh` の行がある)の場合: `crontab -e` で `heartbeat.sh` の行の先頭に `#` を付けて保存し、確認したら `#` を外して元に戻してください。
 
 
 ---

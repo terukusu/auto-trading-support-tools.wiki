@@ -101,37 +101,39 @@ MetaTraderのクラッシュやサーバーの予期せぬ再起動を検知し�
 
 ## 既にLinux + Wine + MetaTrader4/5 で自動売買をしている人向けの紹介
 
-まずは crontab.
+まずは crontab と、監視する MT4/5 を書く設定ファイル `~/.atst/config` です。
+
+crontab
 ```
 MAILTO=""
 PATH="%%ATST_HOME%%:/bin:/usr/bin:/usr/local/bin" ← %%ATST_HOME%% の部分はインストール時に auto-trading-support-tools のパスに置換される
 
-# List of MetaTrader which should be Monitored.
-# It consists of space separated, single quoted MetaTrader name.
-# ex. "('Land Prime' 'MetaTrader 5' 'MetaTrader 4')"
-TARGET="('Land Prime')"
-
 0 9 * * * check_daily.sh
-* * * * * check_reboot.sh
+* * * * * check_all.sh
 
-@reboot    wrapper.sh                  "$TARGET" mtctl.sh start
-30 6 * * * wrapper.sh                  "$TARGET" truncate_monitoring.sh
-30 8 * * * wrapper.sh                  "$TARGET" report_image.sh
-*  * * * * sleep 10; wrapper.sh        "$TARGET" check_order.sh
-*  * * * * sleep 40; wrapper.sh        "$TARGET" check_order.sh
-*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_monitoring.sh
-*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_process.sh
-*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_ping.sh
-*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_price.sh
-*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_spread.sh
+@reboot    run_with_targets.sh mtctl.sh start
+30 6 * * * run_with_targets.sh truncate_monitoring.sh
+30 8 * * * run_with_targets.sh report_image.sh
+```
+
+`~/.atst/config` (ファイルの末尾に書きます)
+```
+# 監視する MetaTrader の名前 (インストール先のフォルダ名)。bash の配列で、名前ごとに ' か " で囲み、空白で区切る。
+ATST_TARGETS=('Land Prime')
 ```
 
 こんな感じで設定しておけば、再起動時とMT4/5プロセスが落ちたときや、ポジションの新規や決済、値動きやスプレッド、Pingに異常が有った時ににLINEへ通知してくれます。  
 
+* `check_all.sh` は毎分の監視(再起動・約定・プロセス・監視データ・Ping・値動き・スプレッド・ハートビート)を 1 回ずつ順番に実行します。crontab の毎分の行はこの 1 行だけです。
+* `run_with_targets.sh` は、`@reboot` のMT4/5の自動起動、監視データの整理、画像の通知のジョブに、`ATST_TARGETS` の名前を付けて実行します。
 
 「Land Prime」となっている部分はMT4/5がインストールされているフォルダ名なら何でもよく、複数指定可能。  指定された名前に該当するMT4/5のインストールフォルダを前方一致で検索するのでフォルダ名の先頭の一部を記載しておけばOK.
 
 ※ 指定した名前に該当する MT4/5 が見つからない場合は、監視と自動起動が効いていないことを LINE に通知します(check_process.sh)。
+
+※ `ATST_TARGETS` が未設定・空のときや、書き間違えて読み込めなかったときは、LINE に「監視対象が設定されていません」が届きます(再起動時のMT4/5の自動起動も止まります)。`ATST_TARGETS` は必ず `~/.atst/config` の末尾に書いてください。
+
+※ 旧形式の crontab(`TARGET="('Land Prime')"` と `wrapper.sh "$TARGET" ...` の行)も、そのまま動きます。新形式に変えるときは [README の「既存の crontab からの移行」](https://github.com/terukusu/auto-trading-support-tools#既存の-crontab-からの移行) を参照してください。
 
 
 @reboot の行は再起動時のMT4/5の自動起動設定です。

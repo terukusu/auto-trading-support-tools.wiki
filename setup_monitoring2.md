@@ -62,15 +62,14 @@ press Ctrl+c to stop.
 以降、何か異常を検知したり、ポジションの新規や決済が有れば通知されます。
 
 
-↓ crontab でいうとこの辺りのスケジュールがこの監視に該当しています
-```
-*  * * * * sleep 10; wrapper.sh        "$TARGET" check_order.sh      ← ポジションの新規・決済
-*  * * * * sleep 40; wrapper.sh        "$TARGET" check_order.sh      ← ポジションの新規・決済
-*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_monitoring.sh ← モニタリングデータ書き出しが継続しているか
-*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_ping.sh       ← Ping 異常
-*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_price.sh      ← 値動き異常
-*  * * * * sleep_random.sh; wrapper.sh "$TARGET" check_spread.sh     ← スプレッド異常
-```
+↓ これらは crontab の `* * * * * check_all.sh` の 1 行がまとめて実行しています。内訳は次のとおりです
+* check_order.sh ← ポジションの新規・決済(毎分 2 回)
+* check_monitoring.sh ← モニタリングデータ書き出しが継続しているか
+* check_ping.sh ← Ping 異常
+* check_price.sh ← 値動き異常
+* check_spread.sh ← スプレッド異常
+
+※ 以前のバージョンで cron を設定した場合は、これらが `wrapper.sh "$TARGET" check_*.sh` の個別の行になっています。そのままでも動きます。新しい形式へ移行する場合は [README の「既存の crontab からの移行」](https://github.com/terukusu/auto-trading-support-tools#既存の-crontab-からの移行) を参照してください。
 
 
 # 次のステップ
