@@ -1,4 +1,4 @@
-# スマートフォンで口座をを操作する
+# スマートフォンで口座を操作する
 
 ## 概要
 監視ツールから通知を受け取った時に、システムやマーケットが異常事態に
@@ -8,6 +8,8 @@
 
 そのような時のためにここではスマートフォンから MetaTrader の口座を操作する手順を紹介します。
 
+※ スマートフォン版 MetaTrader の画面の画像と操作の説明は 2019 年時点のものです。今のアプリとは見た目や項目名、ログインの流れが違うことがあります。「口座のログインID・パスワード・取引サーバー名でログインして、ポジション一覧から決済する」という流れは同じです。
+
 ## 手順
 ### MetaTrader の口座のアカウント情報を確認する
 [MetaTrader にデモ口座を設定する](install_mt#metatrader-にデモ口座を設定する)の時に「ログインID」と「パスワード」をメモっていればそれでOK。忘れたならばメニューバーの「ファイル」→「デモ口座の申請」からもう一度デモ口座を作成して、「ログインID」と「パスワード」をメモしておく。  
@@ -15,7 +17,7 @@
 
 
 ### スマートフォン版の MetaTrader をインストール
-1. App Store や Play Store からインストールする。MetaTrader 4 と 5 は全く別物なので、PCで使っている MetaTrader に合わせる。
+1. App Store や Play Store からインストールする。MetaTrader 4 と 5 は全く別物なので、PCで使っている MetaTrader に合わせる。(以下は 2019 年時点のリンクです。開けない場合はストアで「MetaTrader 4」「MetaTrader 5」を検索してください)
     * MetaTrader 4
         * [iOS版](https://itunes.apple.com/jp/app/id496212596)
         * [Android版](https://play.google.com/store/apps/details?id=net.metaquotes.metatrader4)        
@@ -24,11 +26,12 @@
         * [Android版](https://play.google.com/store/apps/details?id=net.metaquotes.metatrader5)        
 
 ### PC版 MetaTrader の口座にログインする
-1. スマートフォン版 MetaTrader を起動すると以下のような画面になるので、「既存のアカウントにログイン」を選ぶ。何もしないと自動で新たなデモ口座が作られてしまうのですばやく行うこと。  
+1. スマートフォン版 MetaTrader を起動すると以下のような画面になるので、「既存のアカウントにログイン」を選ぶ。(2019 年時点では、何もしないと自動で新たなデモ口座が作られてしまうのですばやく行う必要があった)  
 <img src="./images/mobile_mt1.jpg" width="250px" />  
 
 
-2. トレードサーバーの選択。「metaq」と入れると出てくる「MetaQUotes-Demo」を選択する。  
+2. トレードサーバーの選択。「metaq」と入れると出てくる「MetaQuotes-Demo」を選択する。  
+    * これは [MetaTrader にデモ口座を設定する](install_mt#metatrader-にデモ口座を設定する) で MetaQuotes-Demo のデモ口座を作った場合です。ブローカーの口座(リアル口座など)を使っている場合は、PC版 MetaTrader でログインしている取引サーバー名(ブローカー名を含む名前)で検索して選ぶ
 <img src="./images/mobile_mt2.jpg" width="250px" />  
 
 
