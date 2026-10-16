@@ -37,6 +37,24 @@ $ sudo dpkg-reconfigure iptables-persistent
 * sshdの待受ポートを別ポート(例えば 10022)に変更。
     * iptablesで許可するポートも合わせて変更が必要
 * SSHは公開鍵認証のみ許可(パスワード認証は拒否)
+* root での SSH ログインを禁止し、X11 転送を切り、認証を試せる回数を減らす。  
+  `/etc/ssh/sshd_config.d/10-hardening.conf` を作って以下を書く。
+```
+PermitRootLogin no
+X11Forwarding no
+MaxAuthTries 3
+```
+  設定を確かめてから反映する。反映しても、いまつないでいる SSH は切れない。念のため、別のターミナルで新しく SSH でつなげることを確かめてから、元の接続を閉じる。
+```
+$ sudo sshd -t
+$ sudo systemctl reload ssh
+```
+* 使っていないサービスを止める。例えば avahi-daemon（mDNS）は、自動売買サーバーには要らない。  
+  外から届く状態で待ち受けているものは `sudo ss -tulpn` で確かめられる。
+```
+$ sudo systemctl disable --now avahi-daemon.socket avahi-daemon.service
+$ sudo systemctl mask avahi-daemon.socket avahi-daemon.service
+```
 
 
 ---
