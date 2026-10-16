@@ -6,10 +6,15 @@
 
 ここでは Android スマホ向けの説明しか書いていませんが、iOSにも類似のアプリは有ると思います。
 
+※ アプリと Google Cloud のコンソールの画面の画像は 2019 年に撮ったものです。今のアプリやコンソールとは見た目や項目名が違うことがあります。手順の流れ(鍵を作る → サーバーに公開鍵を登録する → SSH でつなぎ、ポート転送で VNC につなぐ)は今も同じです。
+
 
 ## 準備
-* VMインスタンスのIPアドレスを確認しておく。[Google Compute Engine のコンソール](https://console.cloud.google.com/compute/instances)の「外部IP」の部分に表示されています。  
+* VMインスタンスのIPアドレスを確認しておく。
+    * Google Compute Engine の場合は、[Google Compute Engine のコンソール](https://console.cloud.google.com/compute/instances)の「外部IP」の部分に表示されています。  
 <img src="./images/remote35.png" width="250px" />  
+    * それ以外の VPS の場合は、VPS サービスから案内された IP アドレスです([一般的なVPSで自動売買環境を構築](./setup_vps) を参照)
+* SSH のポート番号を確認しておく。普通は 22 です。[SSH のポートを変えた](./setup_iptables#ssh-のポートを変える)場合(例: 10022)は、その番号を使います。
 
 
 ## 手順
@@ -24,22 +29,24 @@
 <img src="./images/sp_ssh_cb1.png" width="200px" />
 
 
-2. 鍵作成画面で以下のように入力して「生成」をタップ。画面の支持に従って作成を進める。  
+2. 鍵作成画面で以下のように入力して「生成」をタップ。画面の指示に従って作成を進める。  
 ※ パスワードは鍵を守るためのパスワード。好きに決めてOK。  
 ※ 「ubuntu」 の部分はVMインスタンスにログインするユーザー名と同じにしておくこと  
 <img src="./images/sp_ssh_cb3.png" width="200px" />  
 
 
-3. 生成した鍵を長押しして、表示されたメニューから公開鍵をコピーを選ぶ(後でGCEのVM設定画面にコピペするため)  
+3. 生成した鍵を長押しして、表示されたメニューから公開鍵をコピーを選ぶ(後でVMインスタンスに登録するため)  
 <img src="./images/sp_ssh_cb4.png" width="200px" />
 <img src="./images/sp_ssh_cb5.png" width="200px" />  
 
 
 ### 暗号化鍵をVMインスタンスに設定
-生成した鍵でVMインスタンスに接続できるように、VMインスタンス側に鍵を登録します。
+生成した鍵でVMインスタンスに接続できるように、VMインスタンス側に鍵(公開鍵)を登録します。
+Google Compute Engine の場合と、それ以外の VPS の場合で方法が違います。
 
+#### Google Compute Engine の場合
 
-1. **スマートフォンで**、[Google Compute Engine のコンソール](https://console.cloud.google.com/compute/instances)から VMインスタンスをっ選択して、詳細画面を表示する。↓この画面  
+1. **スマートフォンで**、[Google Compute Engine のコンソール](https://console.cloud.google.com/compute/instances)から VMインスタンスを選択して、詳細画面を表示する。↓この画面(2019 年の画面)  
 <img src="./images/sp_ssh_gce1.png" width="200px" />  
 
 
@@ -61,6 +68,28 @@
 <img src="./images/sp_ssh_gce5.png" width="200px" />  
 
 
+#### Google Compute Engine 以外の VPS の場合
+VPS に公開鍵を登録する画面は無いので、**手元の PC から SSH でつないだ状態で**、サーバーの `~/.ssh/authorized_keys` に公開鍵を 1 行追記します。
+([SSH を公開鍵認証のみにしている](./setup_iptables)と、スマートフォンからはパスワードでログインできないため、この方法で登録します)
+
+1. ConnectBot でコピーした公開鍵を、メールやメモアプリなどで手元の PC に送る。  
+公開鍵は `ssh-rsa AAAA....(長い英数字)... ubuntu@tradevm` のような 1 行の文字列です。公開鍵は人に見られても問題ありません(秘密鍵はスマートフォンから出ません)。
+
+
+2. 手元の PC から、いつもどおり VPS に SSH でつなぐ
+
+
+3. つないだターミナルで以下を実行する。`'` と `'` の間には、手順 1 の公開鍵の 1 行をそのまま貼り付ける(途中で改行しないこと)
+```
+$ mkdir -p ~/.ssh && chmod 700 ~/.ssh
+$ echo 'ssh-rsa AAAA....(貼り付けた公開鍵)... ubuntu@tradevm' >> ~/.ssh/authorized_keys
+$ chmod 600 ~/.ssh/authorized_keys
+```
+* `>>` は追記です。`>` にすると、すでに登録してある PC の鍵が消えて PC から SSH でつなげなくなるので注意
+* 登録した鍵は `cat ~/.ssh/authorized_keys` で確認できます。末尾の行が今回の鍵になっていればOK
+* ログインするユーザー(普段 PC から SSH でつないでいるユーザー)で実行すること。root で実行すると root 用に登録されてしまいます
+
+
 ### スマートフォンからVMインスタンスへSSHログイン
 
 1. ConnectBotのトップ画面右下の「＋」をタップして「ホスト編集」画面を表示する  
@@ -69,6 +98,7 @@
 
 2. ユーザー名、IPアドレス、使用する鍵、を設定する。設定したら、画面上部の「←」をタップしてトップ画面へ。(ニックネームはわかりやすいテキトーな名前でOK)  
 <img src="./images/sp_ssh_cb6.png" width="200px" />  
+    * SSH のポートを 22 から変えている場合(例: [SSH のポートを変える](./setup_iptables#ssh-のポートを変える) で 10022 にした場合)は、ポートの欄にその番号(例: `10022`)を入れる。ConnectBot の版によっては、アドレスを `<ユーザー名>@<IPアドレス>:10022` の形で入れます
 
 
 3. トップ画面に作成したホスト設定が表示されているのでそれを長押し。表示されるメニューから「ポート転送の編集」をタップ
@@ -111,6 +141,7 @@
 
 
 3. Address に 「localhost:5901」、Nameはテキトーに入れて「CREATE」をタップ  
+    * VNC サーバーは安全のため VPS の中(localhost)からしかつながらない設定になっています。VPS の IP アドレスを直接入れてもつながりません。ConnectBot の SSH 接続のポート転送(上で設定した `localhost:5901`)を通ってつなぎます。なので ConnectBot で SSH 接続している間だけつながります
 <img src="./images/sp_ssh_vnc2.png" width="200px" />  
 
 
@@ -118,7 +149,7 @@
 <img src="./images/sp_ssh_vnc3.png" width="200px" />  
 
 
-5. パスワードは「123123」（atuto-trading-support-tools のデフォルトのままの場合)  
+5. パスワードは「123123」（auto-trading-support-tools のデフォルトのままの場合。下の「VNC のパスワードを変える」で変えることをおすすめします)  
 <img src="./images/sp_ssh_vnc4.png" width="200px" />  
 
 
@@ -132,6 +163,25 @@
     * 1本指タップ → 左クリック
     * 2本指タップ → 右クリック
     * 画面上部をスワイプ → メニュー表示。キーボード表示、切断など
+    * (2019 年時点の VNC Viewer の操作です。版によって違うことがあります)
+
+
+### VNC のパスワードを変える(おすすめ)
+auto-trading-support-tools は、インストール時に VNC のパスワードを「123123」に設定します(誰でも知っている値です)。
+VNC は VPS の外から直接つながらない設定ですが、念のため自分だけが知っているパスワードに変えておきましょう。
+
+1. VMインスタンスに SSH でつないだターミナルで以下を実行する
+```
+$ vncpasswd
+Password:            ← 新しいパスワードを入れる(画面には表示されない)
+Verify:              ← もう一度入れる
+Would you like to enter a view-only password (y/n)? n   ← n と答える
+```
+* VNC のパスワードは先頭の 8 文字までしか使われません。8 文字以内で決めるのが無難です
+* 一度変えたパスワードは、インストールのスクリプト(`install_required_for_mt.sh`)を再実行しても 123123 に戻りません(パスワードのファイル `~/.vnc/passwd` が無いときだけ設定するため)
+
+
+2. VNC Viewer(PC・スマートフォンとも)でつなぎ直して、新しいパスワードでつながることを確かめる
 
 ---
 [Topへ戻る](./Home)
