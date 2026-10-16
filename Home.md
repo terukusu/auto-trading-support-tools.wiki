@@ -20,17 +20,28 @@ MetaTraderのクラッシュやサーバーの予期せぬ再起動を検知し�
     * Debian
     * ※ minimal版が理想。デスクトップもフォントも入っていない最低限でまっさらなのが良い
 
-* 動作確認環境は以下のディストリビューションの x86_64, minimal 版
-    * Ubuntu 14.04, 16.04, 18.04
-    * Debian 8, 9
+
+* 対象とするディストリビューション(x86_64, minimal 版)
+    * Ubuntu 20.04, 22.04, 24.04
+    * Debian 11, 12, 13
+    * ※ サポート終了(EOL)した古い版(Ubuntu 14〜18 / Debian 8〜10 等)は切り捨て。当時は動作していたが現在は未サポート
 
 
-* 動作確認環境のカーネルバージョン
-    * 格安VPSに多い仮想化方式 [OpenVZ](https://ja.wikipedia.org/wiki/OpenVZ) で使われるカーネル
-        * 2.6.32-xxx
-        * 3.10.0-xxx
+* 現行版のインストール手順を実機で検証済みの環境
+    * Ubuntu 24.04 / OpenVZ(カーネル共有型の格安VPS) / Wine 10.0 / MT4(Land Prime) — 2026年10月
+    * ※ 上記以外のディストリビューションは「対象」だが現行版での実機検証はまだ。不具合があれば Issue で教えてください
+
+
+* 過去の動作実績のある仮想化方式・カーネル
+    * 格安VPSに多い仮想化方式 [OpenVZ](https://ja.wikipedia.org/wiki/OpenVZ) / Virtuozzo で使われるカーネル
+        * 2.6.32-xxx 〜 6.x 系
     * 少しお高い VPS に多い仮想化方式 [KVM](https://ja.wikipedia.org/wiki/Kernel-based_Virtual_Machine) で使える最近のカーネル
-        * 4.15.0-xxxx
+        * 4.15.0 以降
+
+
+* Wine は 10 系に固定しています
+    * Wine 11 系では MT4 のインストーラが起動しないため(インストーラのデバッガ検出が誤作動する。MT5 でも同様の報告あり)。Wine 側で解決したら切り替えます
+    * 詳細は [ADR 0001](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/adr/0001-wine10-pin-and-win64.md)。追跡 Issue は [#66](https://github.com/terukusu/auto-trading-support-tools/issues/66)
 
 
 ## このツール群でできること
