@@ -37,6 +37,22 @@ LINE通知の設定が完了しました。テストメッセージを送信し�
 
 入力した値は `~/.atst/.line_token` と `~/.atst/.line_id` に保存される(本人だけが読める権限)。
 
+## 画像の置き場に ImgBB を使う(任意・おすすめ)
+毎朝の画像のレポートは、何も設定しなければ無料の匿名の置き場(Litterbox、Uguu)を使います。これらは不調なことがあるので、無料の [ImgBB](https://imgbb.com/) の API キーを設定しておくと安定します。
+
+1. https://imgbb.com/signup で無料のアカウントを作ってログインする
+2. https://api.imgbb.com/ を開き、「Get API key」を押してキーをコピーする
+3. VMインスタンスで以下を実行し、キーを貼り付けてエンターキーを押下する
+```
+$ ~/auto-trading-support-tools-master/setup_imgbb.sh
+```
+「成功しました」と表示されれば完了。キーは `~/.atst/.imgbb_key` に保存される(本人だけが読める権限)。
+
+* 画像は既定で 7 日で消える。変えたい場合は `~/.atst/config` の `ATST_IMGBB_EXPIRATION` を秒で指定する(60〜15552000)
+* ImgBB に失敗したときは、自動で Litterbox、Uguu の順に試す
+* ImgBB の利用規約は個人・非商用の利用が前提
+* やめたい場合は、`setup_imgbb.sh` を実行して何も入力せずにエンターキーを押下する
+
 ## 次のステップ
 * [再起動やMT4/5の監視を設定](setup_monitoring)
 
