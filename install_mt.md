@@ -132,6 +132,7 @@ $ wine mt5setup.exe
 ```
 
 * Wine 11 系ではインストーラが起動しないとの報告があります(MT4 と同じ問題)。このツールでインストールした環境なら Wine は 10 系に固定されているので問題ありません
+* 2026 年 10 月の確認([#170](https://github.com/terukusu/auto-trading-support-tools/issues/170))では、winehq-stable 10 だけの環境で `mt5setup.exe /auto` のインストールが完了しませんでした。そのときは MetaQuotes の公式の Linux 向け手順(Wine staging と WebView2 を入れる)で入れられました。新しい Wine の環境では、初回に wine-mono の確認ダイアログが出て止まることがあります(キャンセルでよい)
 <img src="./images/remote26.png" width="480px">  
 
 

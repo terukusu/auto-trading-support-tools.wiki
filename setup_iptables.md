@@ -14,34 +14,48 @@
 ルールを間違えると SSH でつなげなくなり、VPS 事業者のコンソールからしか戻せなくなります。そうならないよう、**5 分後に自動で全許可へ戻す保険** を仕掛けてから適用し、つながることを確かめてから保険を外します。
 作業中は SSH の接続を 1 本開いたままにしておいてください。
 
-1. 保険を仕掛ける（5 分後に全許可へ戻す）
+1. ルールのファイルを作る。テンプレート(`templates/ip_rules_v4.txt` / `ip_rules_v6.txt`)は SSH のポートが `%%SSH_PORT%%` になっていて、そのままでは使えません。`setup_iptables.sh` で今の SSH のポートに置き換えたものをファイルに保存します
+```
+$ sudo sshd -T | grep -i '^port '      ← 今の SSH のポートを確かめる(例: port 22)
+$ ~/auto-trading-support-tools-master/setup_iptables.sh --port 22 > ~/rules.v4
+$ ~/auto-trading-support-tools-master/setup_iptables.sh --port 22 --v6 > ~/rules.v6
+```
+* `setup_iptables.sh` はルールを表示するだけで、適用はしません
+* `[warn] nothing is listening on TCP port ...` と出た場合は、ポートが合っていません。そのまま適用すると締め出されます
+* HTTP/HTTPS(80/443)の行はコメントアウトしてあります。公開サイトを同居させるときだけ、`~/rules.v4` / `~/rules.v6` の該当行の先頭の `#` を外します
+
+
+2. ルールを試す(適用はしない)
+```
+$ sudo iptables-restore --test < ~/rules.v4
+$ sudo ip6tables-restore --test < ~/rules.v6
+```
+* エラーで失敗した場合は、適用しないでください。SSH と ICMP の行は hashlimit という機能を使うので、対応していないカーネルではここで失敗します
+
+
+3. 保険を仕掛ける（5 分後に全許可へ戻す）
 ```
 $ sudo systemd-run --unit=fw-rollback --on-active=300 sh -c 'iptables -P INPUT ACCEPT; iptables -F; ip6tables -P INPUT ACCEPT; ip6tables -F'
 ```
 
 
-2. IPv4 の不要な通信を遮断
+4. IPv4 と IPv6 の不要な通信を遮断(今の SSH の接続は開いたままにしておく)
 ```
-$ sudo iptables-restore < ~/auto-trading-support-tools-master/templates/ip_rules_v4.txt
+$ sudo iptables-restore < ~/rules.v4
+$ sudo ip6tables-restore < ~/rules.v6
 ```
 
 
-3. IPv6 の不要な通信を遮断
-```
-$ sudo ip6tables-restore < ~/auto-trading-support-tools-master/templates/ip_rules_v6.txt
-```
-* `Warning: Extension hashlimit is not supported, missing kernel module?` と表示されることがあります(OpenVZ など)。ルールは入っているので、そのまま進めて大丈夫です。
-
-
-4. **別のターミナルから** 新しく SSH でつなげることを確かめる。つながったら保険を外す
+5. **別のターミナルから** 新しく SSH でつなげることを確かめる。つながったら保険を外す
 ```
 $ sudo systemctl stop fw-rollback.timer
 ```
 * つながらなかった場合は何もせずに 5 分待ってください。全許可に戻ります。
 
 
-5. 設定を永続化。永続化するか聞かれるので「Y」と答える  
+6. 設定を永続化。永続化するか聞かれるので「Y」と答える  
 ```
+$ sudo apt-get update
 $ sudo apt install iptables-persistent
 ```  
 ↓既にインストール済ならこちら  
@@ -77,17 +91,21 @@ $ sudo systemctl mask avahi-daemon.socket avahi-daemon.service
 ### SSH のポートを変える
 例として 10022 に変えます。いきなり 22 を閉じず、**22 と 10022 の両方で待ち受ける段階を挟む** のがコツです。
 
-1. 10022 も通すファイアウォールのルールを作る。テンプレートの 22 の行を写して 10022 の行を足す
+1. 10022 も通すファイアウォールのルールを作る。22 のルールに 10022 の行を足したもの(both)と、10022 だけのもの(10022)を作る
 ```
+$ A=~/auto-trading-support-tools-master
+$ $A/setup_iptables.sh --port 10022 > ~/ip_rules_v4.10022.txt
+$ $A/setup_iptables.sh --port 10022 --v6 > ~/ip_rules_v6.10022.txt
 $ for v in 4 6; do
     awk '/--dport 22 /{l=$0; sub(/--dport 22 /,"--dport 10022 ",l); sub(/t_sshd/,"t_sshd10022",l); print l} {print}' \
-      ~/auto-trading-support-tools-master/templates/ip_rules_v$v.txt > ~/ip_rules_v$v.both.txt
-    sed '/--dport 22 /d' ~/ip_rules_v$v.both.txt > ~/ip_rules_v$v.10022.txt
+      <($A/setup_iptables.sh --port 22 $([ $v = 6 ] && echo --v6)) > ~/ip_rules_v$v.both.txt
   done
 ```
+* 10022 ではまだ何も待ち受けていないので、`[warn] nothing is listening on TCP port 10022` と出ます。この段階では問題ありません
+* 適用する前に、どのファイルも `sudo iptables-restore --test < <ファイル>`(v6 は `ip6tables-restore`)で確かめます
 
 
-2. 保険を仕掛け(上の手順 1 と同じ)、両方のポートを通すルールを適用する
+2. 保険を仕掛け(上の手順 3 と同じ)、両方のポートを通すルールを適用する
 ```
 $ sudo iptables-restore < ~/ip_rules_v4.both.txt
 $ sudo ip6tables-restore < ~/ip_rules_v6.both.txt

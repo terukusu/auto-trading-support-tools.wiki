@@ -149,7 +149,7 @@ $ chmod 600 ~/.ssh/authorized_keys
 <img src="./images/sp_ssh_vnc3.png" width="200px" />  
 
 
-5. パスワードは「123123」（auto-trading-support-tools のデフォルトのままの場合。下の「VNC のパスワードを変える」で変えることをおすすめします)  
+5. パスワードは、インストールの結果表示の `[ OK ] VNC password: ...` に出たもの(自分で `vncpasswd` で変えた場合はそのパスワード)  
 <img src="./images/sp_ssh_vnc4.png" width="200px" />  
 
 
@@ -166,9 +166,9 @@ $ chmod 600 ~/.ssh/authorized_keys
     * (2019 年時点の VNC Viewer の操作です。版によって違うことがあります)
 
 
-### VNC のパスワードを変える(おすすめ)
-auto-trading-support-tools は、インストール時に VNC のパスワードを「123123」に設定します(誰でも知っている値です)。
-VNC は VPS の外から直接つながらない設定ですが、念のため自分だけが知っているパスワードに変えておきましょう。
+### VNC のパスワードを変える
+auto-trading-support-tools は、新しくインストールしたときに VNC のパスワードを乱数で作り、結果表示に 1 回だけ出します。
+忘れたときや、自分で決めたパスワードにしたいときは、次の手順で変えます。
 
 1. VMインスタンスに SSH でつないだターミナルで以下を実行する
 ```
@@ -178,10 +178,40 @@ Verify:              ← もう一度入れる
 Would you like to enter a view-only password (y/n)? n   ← n と答える
 ```
 * VNC のパスワードは先頭の 8 文字までしか使われません。8 文字以内で決めるのが無難です
-* 一度変えたパスワードは、インストールのスクリプト(`install_required_for_mt.sh`)を再実行しても 123123 に戻りません(パスワードのファイル `~/.vnc/passwd` が無いときだけ設定するため)
+* 一度変えたパスワードは、インストールのスクリプト(`install_required_for_mt.sh`)を再実行しても変わりません(パスワードのファイル `~/.vnc/passwd` が無いときだけ作るため)
 
 
-2. VNC Viewer(PC・スマートフォンとも)でつなぎ直して、新しいパスワードでつながることを確かめる
+2. MetaTrader が動いていない時に `sudo systemctl restart vncserver@:1` を実行してから、VNC Viewer(PC・スマートフォンとも)でつなぎ直して、新しいパスワードでつながることを確かめる
+
+
+## 見るだけなら VNC を開かない(doctor.sh / snap.sh)
+状態や画面を見るだけなら、ConnectBot などの SSH だけで足ります。VNC を開くのは、手動決済など操作が必要なときだけにしてください(見るだけのつもりで VNC を開き、タップ位置のずれで MetaTrader を閉じてしまう事故を避けるため)。
+
+* 状態を見る: `doctor.sh` で全体を、`mtctl.sh status "Land Prime"` で MetaTrader ごとの稼働を見ます。どちらも読み取りだけです
+```
+$ ~/auto-trading-support-tools-master/doctor.sh
+$ ~/auto-trading-support-tools-master/mtctl.sh status "Land Prime"
+```
+* 画面を見る: `snap.sh` で VNC の画面を 1 枚撮り、保存したファイルのパスを 1 行表示します(`~/.atst/snap/` に保存。古いものから消します)
+```
+$ ~/auto-trading-support-tools-master/snap.sh
+```
+* 撮った画像は、手元の PC から次のように取ってこられます(`<vps>` は `~/.ssh/config` の接続名)。スマートフォンなら、SFTP に対応した SSH アプリ(Termius など)で `~/.atst/snap/` を開き、いちばん新しいファイルを見ます
+```
+$ scp "<vps>:$(ssh <vps> '~/auto-trading-support-tools-master/snap.sh')" .
+```
+* **画像には口座番号・残高が写ります。** 人に見せたり、そのまま Issue などに貼ったりしないでください。`snap.sh --line` を付けると LINE にも送りますが、その画像は ImgBB に置かれ、URL を知っていれば誰でも見られます
+* 詳しくは [README の「スマホからの日常確認 (doctor.sh / snap.sh)」](https://github.com/terukusu/auto-trading-support-tools#スマホからの日常確認-doctorsh--snapsh) を参照
+
+
+## 通知を受けたときに最初にすること
+LINE で異常の通知を受けたときは、[運用手順(RUNBOOK)の「最初の 3 手」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/RUNBOOK.md#最初の-3-手) の順に確認します。
+
+1. SSH でつなぎ、`doctor.sh` を実行して出力を控える(画面を見たいだけなら `snap.sh`)
+1. `mtctl.sh status` で MetaTrader の状態を確かめる
+1. スマートフォンの MetaTrader アプリ([スマートフォンで口座を操作する](./setup_mobile_mt))で建玉を確かめる
+
+その後は、RUNBOOK の通知の種類ごとの節を見て対処します。
 
 ---
 [Topへ戻る](./Home)

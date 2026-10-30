@@ -37,8 +37,9 @@ LINE通知の設定が完了しました。テストメッセージを送信し�
 
 入力した値は `~/.atst/.line_token` と `~/.atst/.line_id` に保存される(本人だけが読める権限)。
 
-## 画像の置き場に ImgBB を使う(任意・おすすめ)
-毎朝の画像のレポートは、何も設定しなければ無料の匿名の置き場(Litterbox、Uguu)を使います。これらは不調なことがあるので、無料の [ImgBB](https://imgbb.com/) の API キーを設定しておくと安定します。
+## 画像の置き場に ImgBB を使う(任意)
+毎朝の定期レポートは、MetaTrader ごとの値動き・スプレッドの文字要約です。無料の [ImgBB](https://imgbb.com/) の API キーを設定すると、値動き・スプレッドのグラフの画像も付きます。
+画像の置き場は ImgBB だけです(以前の版で使っていた Litterbox、Uguu は使いません)。キーを設定しなければ画像は送らず、文字要約だけを送ります。
 
 1. https://imgbb.com/signup で無料のアカウントを作ってログインする
 2. https://api.imgbb.com/ を開き、「Get API key」を押してキーをコピーする
@@ -46,10 +47,11 @@ LINE通知の設定が完了しました。テストメッセージを送信し�
 ```
 $ ~/auto-trading-support-tools-master/setup_imgbb.sh
 ```
-「成功しました」と表示されれば完了。キーは `~/.atst/.imgbb_key` に保存される(本人だけが読める権限)。
+テスト用の小さな画像をアップロードして「成功しました」と表示されれば完了。キーは `~/.atst/.imgbb_key` に保存される(本人だけが読める権限)。
 
-* 画像は既定で 7 日で消える。変えたい場合は `~/.atst/config` の `ATST_IMGBB_EXPIRATION` を秒で指定する(60〜15552000)
-* ImgBB に失敗したときは、自動で Litterbox、Uguu の順に試す
+* 画像は既定で 24 時間で消える。変えたい場合は `~/.atst/config` の `ATST_IMGBB_EXPIRATION` を秒で指定する(60〜15552000)
+* 画像は URL を知っていれば誰でも見られる(LINE のサーバーが認証なしで画像を取りに来るため)
+* デスクトップの画像は、口座番号・残高が写るため既定では送らない。送りたい場合は、キーを設定したうえで `~/.atst/config` に `ATST_IMAGE_REPORT_DESKTOP=1` を書く(詳しくは [README の「デスクトップ画像の通知の移行」](https://github.com/terukusu/auto-trading-support-tools#デスクトップ画像の通知の移行))
 * ImgBB の利用規約は個人・非商用の利用が前提
 * やめたい場合は、`setup_imgbb.sh` を実行して何も入力せずにエンターキーを押下する
 

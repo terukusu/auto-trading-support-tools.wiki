@@ -1,4 +1,4 @@
-# 外側からの監視の設定(ハートビート)
+# 外側からの監視(ハートビート)を設定
 
 ## 概要
 VPS の内側でいくら監視していても、VPS そのものやネットワークが止まると通知の送りようが有りません。
@@ -8,8 +8,10 @@ VPS の内側でいくら監視していても、VPS そのものやネットワ
 
 * VPS が 1 分ごとに外部の監視サービスへ「生きています」とアクセスする(`heartbeat.sh`。`check_all.sh` が毎分の監視の最後に実行する)
 * アクセスが一定時間途絶えたら、監視サービスがメールなどで通知する
+* さらに、VPS の監視が異常(MetaTrader の停止、監視 EA の停止、ティック途絶、取引できない状態、LINE の送信失敗の連続など)を検知している間は、「生きています」の代わりに「異常です」(URL の末尾に `/fail` を付けたアクセス)を送る。監視サービスはこれもすぐに通知する
 
-VPS の停止・ネットワークの停止に加えて、cron(定期実行)が止まった場合も検知できます。どの VPS でも使えます。
+VPS の停止・ネットワークの停止に加えて、cron(定期実行)が止まった場合や、LINE の通知が届かない状況での異常も、LINE とは別の経路で知ることができます。どの VPS でも使えます。
+推奨(必須ではありません)ですが、自動売買のサーバーでは設定しておくことを強くおすすめします。
 
 ここでは無料で使える [Healthchecks.io](https://healthchecks.io/) を例にします(無料プランで 20 個まで監視できる)。
 
@@ -25,6 +27,7 @@ VPS の停止・ネットワークの停止に加えて、cron(定期実行)が�
     * Period(アクセスの間隔): 1 分
     * Grace Time(遅れの許容): 3 分 以上(3 分が下限)
         * ハートビートは毎分の監視(`check_all.sh`)の最後に送るため、他のチェックに時間がかかると送信が遅れることが有ります
+        * [自己修復](./setup_monitoring#自己修復任意既定-off) を有効にする場合は 5 分以上にする(再起動した回の分だけ送信の間隔が空くことがあるため)
         * 短いほど早く気づけるが、一時的なネットワークの遅れでも通知が来やすくなる
 
 3. 表示される Ping URL(`https://hc-ping.com/` で始まる URL)をコピーする
@@ -34,26 +37,49 @@ VPS の停止・ネットワークの停止に加えて、cron(定期実行)が�
     * 他の通知と同じく LINE で受け取りたい場合は、下の「LINE で通知を受け取る」を設定する
 
 ### VPS からハートビートを送る
-1. VPS へ SSH ログインし、`~/.atst/config` を開いて `ATST_HEARTBEAT_URL=` の行にコピーした URL を書く(行が無ければ追加する)
+1. VPS へ SSH ログインし、`setup_heartbeat.sh` を実行して、コピーした Ping URL を貼り付けてエンターキーを押下する
 ```
-ATST_HEARTBEAT_URL=https://hc-ping.com/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-```
+$ ~/auto-trading-support-tools-master/setup_heartbeat.sh
+外形監視 (ハートビート) の URL を設定します。
+...
+> https://hc-ping.com/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx   ← 貼り付けてエンター
+保存しました: ****xxxx (~/.atst/.heartbeat_url)
 
-2. 手動で一度実行して、エラーが出ないことを確認する
+テストの ping を 1 回送ります。
+テスト ping 成功 (HTTP 200)。外部サービスの画面で届いたことを確認してください。
 ```
-$ ~/auto-trading-support-tools-master/heartbeat.sh
-```
+* URL は `~/.atst/.heartbeat_url` に保存されます(本人だけが読める権限)。画面には末尾 4 文字しか出ません
+* 「テスト ping 失敗」と出た場合は、URL を確かめてもう一度実行してください
+* やめたい場合は、`setup_heartbeat.sh` を実行して何も入力せずにエンターキーを押下します(ファイルを消します)
+* 以前の版の手順で `~/.atst/config` の `ATST_HEARTBEAT_URL=` に URL を書いた場合も、そのまま使えます(`.heartbeat_url` があればそちらが優先)
 
-3. crontab に `check_all.sh` の行が有ることを確認する
+
+2. crontab に `check_all.sh` の行が有ることを確認する
 ```
 $ crontab -l | grep check_all
 * * * * * check_all.sh
 ```
-* 新しい形式では `heartbeat.sh` の行は無く、`check_all.sh` が毎分の監視の最後にハートビートを送ります
-* 以前のバージョンで cron を設定した場合(`heartbeat.sh` の行がある)は、その行のままで動きます。`heartbeat.sh` の行が無い場合は `crontab -e` で `check_reboot.sh` の行の下に `* * * * * heartbeat.sh` を追加してください
-* 新しい形式へ移行する場合は [README の「既存の crontab からの移行」](https://github.com/terukusu/auto-trading-support-tools#既存の-crontab-からの移行) を参照してください
+* `check_all.sh` が毎分の監視の最後にハートビートを送ります。crontab に `heartbeat.sh` の行は要りません
+* 以前のバージョンの crontab(`wrapper.sh` や `heartbeat.sh` の行がある旧形式)は使わないでください。`setup_cron.sh` で新しい形式に移行できます([再起動やMT4/5の監視を設定](./setup_monitoring) を参照)。旧形式の `heartbeat.sh` の行が残っていると、その行の「生きています」が「異常です」を打ち消して、監視サービスの状態が up と down を往復することがあります
 
-4. Healthchecks.io の画面で、その監視が「up」になり、最終アクセス時刻が 1 分ごとに更新されることを確認する
+
+3. Healthchecks.io の画面で、その監視が「up」になり、最終アクセス時刻が 1 分ごとに更新されることを確認する
+
+
+4. `doctor.sh` の `heartbeat` の行が `OK` になっていることを確認する
+```
+$ ~/auto-trading-support-tools-master/doctor.sh
+```
+
+* 外形監視を設定していない間は、毎朝の「稼働OK」の最後に「外形監視: 未設定（推奨。setup_heartbeat.sh で設定）」の 1 行が付きます
+
+### 「途絶えた」と「異常です」の違い
+監視サービスから通知が来たら、次のどちらかです。
+
+* **生存通知が途絶えた**: VPS の停止・ネットワークの停止・cron の停止のどれか。VPS からの LINE は届かず、EA も動いていない前提で対処します
+* **「異常です」(`/fail`)が届いた**: VPS は生きていて、監視が異常を検知しています。LINE が届いていなくても、何かが起きています。`/fail` の本文には、発生中の異常の名前(`PROCESS_...` など)だけが入ります(建玉・口座などの情報は入りません)
+
+値動き・スプレッド・Ping の異常は `/fail` になりません(LINE の通知だけです)。どの異常が `/fail` になるかの一覧は [README の「毎分の監視 (check_all.sh) の動き」](https://github.com/terukusu/auto-trading-support-tools#毎分の監視-check_allsh-の動き) を、通知を受けたときの確認と復旧の手順は [運用手順(RUNBOOK)の HEARTBEAT の節](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/RUNBOOK.md#key-heartbeat) を参照してください。
 
 
 ### LINE で通知を受け取る(推奨)
@@ -68,7 +94,7 @@ Healthchecks.io の Webhook 機能を使い、異常時に LINE Messaging API �
     * URL: `https://api.line.me/v2/bot/message/push`
     * Request Body:
     ```
-    {"to":"<あなたのユーザー ID>","messages":[{"type":"text","text":"【発生】外形監視: $NAME からの生存通知が途絶えました。VPS かネットワークが止まっている可能性が有ります。"}]}
+    {"to":"<あなたのユーザー ID>","messages":[{"type":"text","text":"【発生】外形監視: $NAME からの生存通知が途絶えたか、監視が異常を検知しています。VPS にログインして doctor.sh を実行してください。"}]}
     ```
     * Request Headers:
     ```
@@ -78,7 +104,7 @@ Healthchecks.io の Webhook 機能を使い、異常時に LINE Messaging API �
 
 3. 「Execute when a check goes **up**」の欄も同じ Method・URL・Headers にし、Request Body の文面だけ変える
     ```
-    {"to":"<あなたのユーザー ID>","messages":[{"type":"text","text":"【復帰】外形監視: $NAME からの生存通知が再開しました。"}]}
+    {"to":"<あなたのユーザー ID>","messages":[{"type":"text","text":"【復帰】外形監視: $NAME からの生存通知が正常に戻りました。"}]}
     ```
 
 4. 保存し、監視(Check)の通知先としてこの Webhook が有効になっていることを確認する
@@ -90,9 +116,19 @@ Healthchecks.io の Webhook 機能を使い、異常時に LINE Messaging API �
 ### 通知のテスト(任意)
 ハートビートの送信を一時的に止め、Period + Grace Time(上の設定なら 4 分程度)待つとメール(LINE を設定した場合は LINE にも)が届きます。確認したら元に戻してください。元に戻ると「up」に戻った通知も届きます。
 
-* 新しい形式(`check_all.sh`)の場合: `~/.atst/config` の `ATST_HEARTBEAT_URL=` の行の先頭に `#` を付けて保存します(送信が止まります)。確認したら `#` を外して元に戻してください。
-    * `crontab -e` で `check_all.sh` の行をコメントアウトする方法でも止められますが、他の毎分の監視も止まるので、短時間で必ず元に戻してください。
-* 旧形式(`heartbeat.sh` の行がある)の場合: `crontab -e` で `heartbeat.sh` の行の先頭に `#` を付けて保存し、確認したら `#` を外して元に戻してください。
+1. URL のファイルの名前を一時的に変えて、送信を止める
+```
+$ mv ~/.atst/.heartbeat_url ~/.atst/.heartbeat_url.off
+```
+* `~/.atst/config` の `ATST_HEARTBEAT_URL=` に URL を書いている場合は、その行の先頭に `#` を付けて保存します
+
+
+2. 通知が届いたら、元に戻す
+```
+$ mv ~/.atst/.heartbeat_url.off ~/.atst/.heartbeat_url
+```
+* `ATST_HEARTBEAT_URL=` の場合は、付けた `#` を外して保存します
+* 戻し忘れると、外側からの監視が止まったままになります。`doctor.sh` の `heartbeat` の行が `OK` に戻ったことを確かめてください
 
 
 ---

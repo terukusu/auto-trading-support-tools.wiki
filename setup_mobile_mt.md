@@ -46,5 +46,11 @@
 <img src="./images/mobile_mt4.jpg" width="250px" />  
 
 
+### 通知を受けたときの使い方
+異常の通知を受けたら、VPS の MetaTrader を止めたり再起動したりする前に、まずこのアプリで建玉・口座残高・接続状態を確かめます。建玉はブローカー側にあり、VPS の MetaTrader を止めても消えませんが、EA の決済は VPS の MetaTrader が動いている間しか働きません。
+
+確認の順番は [運用手順(RUNBOOK)の「最初の 3 手」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/RUNBOOK.md#最初の-3-手) を、SSH での確認は [スマートフォンでVMインスタンスへSSH接続](./setup_mobile_ssh) を参照してください。
+
+
 ---
 [Topへ戻る](./Home)
