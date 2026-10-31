@@ -12,6 +12,7 @@
 * MetaTrader ⇔ ブローカー間のPing値異常の検知
 * ティック(価格データ)の途絶の検知(ブローカーとの接続断・ログアウト・銘柄の配信停止など)
 * 取引できない状態の検知(ブローカーとの接続断・端末の「自動売買」ボタン OFF・閲覧専用のログイン・口座の EA 取引の禁止)
+* 証拠金維持率の低下の検知(建玉があるときだけ。既定は 200% 未満で発生、300% 以上で復帰。ブローカーと戦略に合わせて調整してください)
 
 
 ※ いまのところMT4とMT5のヘッジモードにしか対応していませんがが、近々MT5の非ヘッジモードにも対応したいと思います。
@@ -115,12 +116,13 @@ $ ~/auto-trading-support-tools-master/doctor.sh
 * check_spread.sh ← スプレッド異常
 * check_tick.sh ← ティック(価格データ)の途絶。`~/.atst/config` の `ATST_TICK_THRESHOLD` 秒の間、最後のティックの時刻が変わらないと通知
 * check_trade_ready.sh ← 取引できない状態。`~/.atst/config` の `ATST_TRADE_READY_THRESHOLD` 秒の間ずっと、ブローカーへの接続・「自動売買」ボタン・口座の取引許可のどれかが不良だと、理由を付けて通知
+* check_margin.sh ← 証拠金維持率の低下。`~/.atst/config` の `ATST_THRESHOLD_MARGIN_LOWER`(既定 200)% 未満で通知し、`ATST_THRESHOLD_MARGIN_UPPER`(既定 300)% 以上で復帰
 
 ティック途絶と取引できない状態は、週末(UTC の金曜 20:00〜月曜 00:00)と MetaTrader の再開直後は判定しません。判定の細かい条件と設定は [README の「毎分の監視 (check_all.sh) の動き」](https://github.com/terukusu/auto-trading-support-tools#毎分の監視-check_allsh-の動き) を参照してください。
 
 同じ回に起きた異常・復帰の通知は 1 通にまとめて送るため、通知が数十秒ほど遅れることがあります。ポジションの新規・決済(約定)の通知はまとめず、すぐに届きます。
 
-MetaTrader のプロセス停止・監視データの停止・ティック途絶・取引できない状態が続いているときは、30 分 / 2 時間 / 12 時間後に【継続中】の再通知が届きます。通知を受けたときの確認と復旧の手順は [運用手順(RUNBOOK)](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/RUNBOOK.md) を参照してください。
+MetaTrader のプロセス停止・監視データの停止・ティック途絶・取引できない状態・証拠金維持率の低下が続いているときは、30 分 / 2 時間 / 12 時間後に【継続中】の再通知が届きます。通知を受けたときの確認と復旧の手順は [運用手順(RUNBOOK)](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/RUNBOOK.md) を参照してください。
 
 ※ 以前のバージョンの crontab(`wrapper.sh "$TARGET" check_*.sh` の個別の行がある旧形式)は使わないでください。`setup_cron.sh` で新しい形式に移行できます([再起動やMT4/5の監視を設定](./setup_monitoring) を参照)。
 
