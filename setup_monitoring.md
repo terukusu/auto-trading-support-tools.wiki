@@ -87,8 +87,10 @@ $ sudo reboot
 ```
 
 再起動が始まりSSHは自動切断される。
-しばらくしたら再起動を検知した旨が LINE に届く  
-<img src="./images/remote24.png" width="280px">  
+しばらくしたら再起動を検知した旨が LINE に届く(【】の中はサーバーのホスト名)
+```
+【tradevm】サーバーの再起動を検出しました。再起動日時: 2026-10-31 03:06:38
+```
 
 
 #### MetaTrader のクラッシュ検知を確認する
@@ -118,8 +120,11 @@ status=stopped, pid= -, name=Land Prime (WINEPREFIX=/home/<ユーザー名>/.win
 ```
 
 
-1分毎に MetaTrader が動いているかチェックされるので、1分程度で  MetaTrader が動いていない旨の通知がLINEに届く(同じ回の通知をまとめて送るため、数十秒遅れることがある)  
-<img src="./images/remote29.png" width="280px">  
+1分毎に MetaTrader が動いているかチェックされるので、1分程度で  MetaTrader が動いていない旨の通知がLINEに届く(同じ回の通知をまとめて送るため、数十秒遅れることがある)
+```
+【tradevm】【発生】MetaTraderプロセスが動作していません: Land Prime
+```
+* 最後の監視データに建玉があれば、末尾に「建玉 2 件（3 分前の監視データ。MT4 は待機注文を含みます）」のように件数が付きます
 
 
 確認が終わったらまたMetaTraderを起動しておく。一分程度で MetaTrader 再開の通知が来ます。

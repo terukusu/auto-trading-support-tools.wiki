@@ -104,10 +104,17 @@ GUIに接続するとこのような画面が表示されています。
 ```
 $ ~/auto-trading-support-tools-master/minimize_mt.sh
 ```
-<img src="./images/remote16.png" width="480px" />  
+```
+1 MetaTraders are found.
+processing: [1/1] type=MT4  path='/home/<ユーザー名>/.wine/drive_c/Program Files (x86)/<MetaTrader のフォルダ>'
+delete needless files..
+done
+deleting needless update data.
+done
+```
 
 
-* こういう表示になるはず
+* こういう表示になるはず(MetaTrader の数とフォルダは環境によって違います)
 * これは、無駄なニュースやメッセージや値動きの履歴を削除しています
 
 
