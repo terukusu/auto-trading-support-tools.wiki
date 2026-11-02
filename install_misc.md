@@ -9,8 +9,8 @@
 * 既存パッケージの最新化
 * swap 領域の作成
     * マシンのメモリが少なくても動くように
-* vncserver + wm2
-    * 要するに最小構成のGUI
+* vncserver
+    * 要するに最小構成のGUI。窓の枠を付けるソフト(ウィンドウマネージャー)は使いません(以前使っていた wm2 の下では MetaTrader が固まることがあったため)
     * VNC のパスワードはインストール時に乱数で作り、最後の結果表示に 1 回だけ出します(下の「成功したかどうかを確認」)
 * wine
     * Linux 上で Windows 用アプリを動かすソフト
@@ -36,7 +36,7 @@ $ bash init_atst.sh
 
 * `init_atst.sh` は、リリース版(git tag)の zip をダウンロードし、スクリプトに埋め込まれた sha256 と一致したときだけ展開して、インストールを始めます。一致しない・ダウンロードできないときは `[error]` を出して、何も展開せずに止まります
     * 展開先は今までどおり `~/auto-trading-support-tools-master/` です
-    * 詳しくは [README の「導入スクリプトの配布について」](https://github.com/terukusu/auto-trading-support-tools#導入スクリプトの配布について) を参照
+    * 詳しくは [仕様の詳細の「導入スクリプトの配布について」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/REFERENCE.md#導入スクリプトの配布について) を参照
 * 以前の手順の `eval "$(wget ... init_atst.sh)"` は使わないでください。上のようにファイルに保存してから `bash` で実行します
 
 ※ もし上記を実行した時に 「wget: command not found」の様なエラーが出た場合は以下を実行してから再実行してください
@@ -50,7 +50,7 @@ Wine は標準では、Windows のプログラム(MetaTrader や EA)から Linux
 $ ATST_INSTALL_NO_ZDRIVE=1 bash init_atst.sh
 ```
 * 成功すると、結果の一覧に `[ OK ] wine Z: drive: removed` が出ます
-* 見えにくくするだけの緩和策で、隔離ではありません。既定では外しません。詳しくは README の「このツールがインストール・設定するもの」の wine の項と、MetaTrader を動かすユーザーを分ける構成例 [docs/MT_USER_SEPARATION.md](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/MT_USER_SEPARATION.md) を参照
+* 見えにくくするだけの緩和策で、隔離ではありません。既定では外しません。詳しくは [仕様の詳細の「導入で入るもの・設定されるもの」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/REFERENCE.md#導入で入るもの設定されるもの) の wine の項と、MetaTrader を動かすユーザーを分ける構成例 [docs/MT_USER_SEPARATION.md](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/MT_USER_SEPARATION.md) を参照
 
 ### 成功したかどうかを確認
 
@@ -95,7 +95,7 @@ $ exit ← これを打ち込んで一旦切断する。日本語表示等の設
 $ ~/auto-trading-support-tools-master/doctor.sh
 ```
 * 各行は `OK` / `NG` / `--` で始まります。LINE や監視(cron)をまだ設定していない段階では、それらの行は `NG` や `--` になります。すべての手順が終わった後にもう一度実行してください
-* 見る項目は [README の「自己診断 (doctor.sh)」](https://github.com/terukusu/auto-trading-support-tools#自己診断-doctorsh) を参照
+* 見る項目は [仕様の詳細の「自己診断 (doctor.sh)」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/REFERENCE.md#自己診断-doctorsh) を参照
 
 ### このツールが自動的に更新するファイルやサービス
 

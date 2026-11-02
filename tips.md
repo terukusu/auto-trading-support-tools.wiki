@@ -9,7 +9,7 @@
 * [外側からの監視(ハートビート)](./setup_heartbeat)
 
 ## 困ったとき
-* 設定や監視の状態の診断: `~/auto-trading-support-tools-master/doctor.sh`(読み取り専用。[README の「自己診断 (doctor.sh)」](https://github.com/terukusu/auto-trading-support-tools#自己診断-doctorsh))
+* 設定や監視の状態の診断: `~/auto-trading-support-tools-master/doctor.sh`(読み取り専用。[仕様の詳細の「自己診断 (doctor.sh)」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/REFERENCE.md#自己診断-doctorsh))
 * 通知を受けたときの確認と復旧: [運用手順(RUNBOOK)](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/RUNBOOK.md)
     * [最初の 3 手](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/RUNBOOK.md#最初の-3-手)
     * [MT の固まりの切り分け](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/RUNBOOK.md#mt-の固まりの切り分け)(VNC でクリックが効かない、モニタリングデータが止まった)

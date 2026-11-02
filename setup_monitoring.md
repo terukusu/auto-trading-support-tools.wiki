@@ -61,9 +61,9 @@ ATST_TARGETS=('Land Prime')
 * 先頭や途中に書くと、書き間違えたときにそれより後の設定(LINE の設定など)が読まれず、通知も届かなくなります。必ず末尾に書いてください。
 * 未設定のままだと、LINE に「監視対象が設定されていません」と通知が届き、再起動時の MT4/5 の自動起動も動きません。
 
-* `~/.atst/config` の書き方(値だけを読む宣言形式で書く方法など)は [README の「~/.atst/config の書き方」](https://github.com/terukusu/auto-trading-support-tools#atstconfig-の書き方) を参照してください。
+* `~/.atst/config` の書き方(値だけを読む宣言形式で書く方法など)は [仕様の詳細の「~/.atst/config の書き方」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/REFERENCE.md#atstconfig-の書き方) を参照してください。
 
-※ 以前のバージョンの crontab(`TARGET=` や `wrapper.sh` の行がある旧形式)は使わないでください。旧形式の行がある場合は、`setup_cron.sh` を実行して「Overwrite it? (Y/n)」に `Y` と答えると新しい形式に移行できます(元の crontab は `~/.atst/crontab.bak.<日時>` に退避されます)。詳しくは [README の「既存の crontab からの移行」](https://github.com/terukusu/auto-trading-support-tools#既存の-crontab-からの移行) を参照してください。
+※ 以前のバージョンの crontab(`TARGET=` や `wrapper.sh` の行がある旧形式)は使わないでください。旧形式の行がある場合は、`setup_cron.sh` を実行して「Overwrite it? (Y/n)」に `Y` と答えると新しい形式に移行できます(元の crontab は `~/.atst/crontab.bak.<日時>` に退避されます)。詳しくは [仕様の詳細の「既存の crontab からの移行」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/REFERENCE.md#既存の-crontab-からの移行) を参照してください。
 
 
 ### 設定を診断する
@@ -73,7 +73,7 @@ $ ~/auto-trading-support-tools-master/doctor.sh
 ```
 * `NG` の行があれば、その行の内容を直します(例: `target` の行が NG なら `ATST_TARGETS` の名前、`crontab -l` の行が NG なら crontab)
 * 監視用の EA はまだ設定していないので、この時点では `ea` / `csv` の行が `NG` になることがあります。[ポジション新規／決済、価格、スプレッド、Pingの異常検知を設定](./setup_monitoring2) の後にもう一度実行してください
-* 見る項目は [README の「自己診断 (doctor.sh)」](https://github.com/terukusu/auto-trading-support-tools#自己診断-doctorsh) を参照
+* 見る項目は [仕様の詳細の「自己診断 (doctor.sh)」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/REFERENCE.md#自己診断-doctorsh) を参照
 
 
 ### 監視が機能しているか確認する
@@ -132,7 +132,7 @@ status=stopped, pid= -, name=Land Prime (WINEPREFIX=/home/<ユーザー名>/.win
 ~/auto-trading-support-tools-master/mtctl.sh start "Land Prime"
 ```
 
-* MetaTrader が止まったまま直らないと、【発生】の通知から 30 分 / 2 時間 / 12 時間後に「【継続中 30 分】MetaTraderプロセスが動作していません: ...」のように再通知が届きます。間隔は `~/.atst/config` の `ATST_ALERT_REMIND_MINUTES` で変えられます([README の「毎分の監視 (check_all.sh) の動き」](https://github.com/terukusu/auto-trading-support-tools#毎分の監視-check_allsh-の動き))
+* MetaTrader が止まったまま直らないと、【発生】の通知から 30 分 / 2 時間 / 12 時間後に「【継続中 30 分】MetaTraderプロセスが動作していません: ...」のように再通知が届きます。間隔は `~/.atst/config` の `ATST_ALERT_REMIND_MINUTES` で変えられます([仕様の詳細の「毎分の監視 (check_all.sh) の動き」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/REFERENCE.md#毎分の監視-check_allsh-の動き))
 * 通知を受けたときの確認と復旧の手順は、通知の種類ごとに [運用手順(RUNBOOK)](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/RUNBOOK.md) にまとめてあります
 
 
@@ -143,7 +143,7 @@ $ touch ~/.atst/self_heal.enabled && chmod 600 ~/.atst/self_heal.enabled   ← �
 $ rm ~/.atst/self_heal.enabled                                              ← 無効にする
 ```
 * 有効にすると、上の「クラッシュ検知を確認する」で MetaTrader を止めても起動し直されます。メンテナンスなどで MetaTrader を手で止めるときは、先に無効にしてください
-* 動く条件・回数の上限・届く通知・実弾口座で使う前の注意は、[README の「自己修復 (opt-in、既定 OFF)」](https://github.com/terukusu/auto-trading-support-tools#自己修復-opt-in既定-off) を読んでから有効にしてください
+* 動く条件・回数の上限・届く通知・実弾口座で使う前の注意は、[仕様の詳細の「自己修復 (opt-in、既定 OFF)」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/REFERENCE.md#自己修復-opt-in既定-off) を読んでから有効にしてください
 
 
 ## 次のステップ

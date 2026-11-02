@@ -51,7 +51,7 @@ $ ~/auto-trading-support-tools-master/setup_imgbb.sh
 
 * 画像は既定で 24 時間で消える。変えたい場合は `~/.atst/config` の `ATST_IMGBB_EXPIRATION` を秒で指定する(60〜15552000)
 * 画像は URL を知っていれば誰でも見られる(LINE のサーバーが認証なしで画像を取りに来るため)
-* デスクトップの画像は、口座番号・残高が写るため既定では送らない。送りたい場合は、キーを設定したうえで `~/.atst/config` に `ATST_IMAGE_REPORT_DESKTOP=1` を書く(詳しくは [README の「デスクトップ画像の通知の移行」](https://github.com/terukusu/auto-trading-support-tools#デスクトップ画像の通知の移行))
+* デスクトップの画像は、口座番号・残高が写るため既定では送らない。送りたい場合は、キーを設定したうえで `~/.atst/config` に `ATST_IMAGE_REPORT_DESKTOP=1` を書く(詳しくは [仕様の詳細の「デスクトップ画像の通知の移行」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/REFERENCE.md#デスクトップ画像の通知の移行))
 * ImgBB の利用規約は個人・非商用の利用が前提
 * やめたい場合は、`setup_imgbb.sh` を実行して何も入力せずにエンターキーを押下する
 

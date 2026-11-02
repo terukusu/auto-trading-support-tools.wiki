@@ -12,8 +12,8 @@
 
 ## 手順
 ### MetaTrader の口座のアカウント情報を確認する
-[MetaTrader にデモ口座を設定する](install_mt#metatrader-にデモ口座を設定する)の時に「ログインID」と「パスワード」をメモっていればそれでOK。忘れたならばメニューバーの「ファイル」→「デモ口座の申請」からもう一度デモ口座を作成して、「ログインID」と「パスワード」をメモしておく。  
-<img src="./images/remote13.png" width="280px" />  
+[MetaTrader にデモ口座を作る](install_mt#metatrader-にデモ口座を作る)の時に「ログインID」と「パスワード」をメモっていればそれでOK。忘れたならばメニューバーの「ファイル」→「デモ口座の申請」からもう一度デモ口座を作成して、「ログインID」と「パスワード」をメモしておく。  
+<img src="./images/mt_demo_4.png" width="480px" />  
 
 
 ### スマートフォン版の MetaTrader をインストール
@@ -31,7 +31,7 @@
 
 
 2. トレードサーバーの選択。「metaq」と入れると出てくる「MetaQuotes-Demo」を選択する。  
-    * これは [MetaTrader にデモ口座を設定する](install_mt#metatrader-にデモ口座を設定する) で MetaQuotes-Demo のデモ口座を作った場合です。ブローカーの口座(リアル口座など)を使っている場合は、PC版 MetaTrader でログインしている取引サーバー名(ブローカー名を含む名前)で検索して選ぶ
+    * これは [MetaTrader にデモ口座を作る](install_mt#metatrader-にデモ口座を作る) で MetaQuotes-Demo のデモ口座を作った場合です。ブローカーの口座(リアル口座など)を使っている場合は、PC版 MetaTrader でログインしている取引サーバー名(ブローカー名を含む名前)で検索して選ぶ
 <img src="./images/mobile_mt2.jpg" width="250px" />  
 
 

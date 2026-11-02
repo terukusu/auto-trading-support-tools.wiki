@@ -201,7 +201,7 @@ $ ~/auto-trading-support-tools-master/snap.sh
 $ scp "<vps>:$(ssh <vps> '~/auto-trading-support-tools-master/snap.sh')" .
 ```
 * **画像には口座番号・残高が写ります。** 人に見せたり、そのまま Issue などに貼ったりしないでください。`snap.sh --line` を付けると LINE にも送りますが、その画像は ImgBB に置かれ、URL を知っていれば誰でも見られます
-* 詳しくは [README の「スマホからの日常確認 (doctor.sh / snap.sh)」](https://github.com/terukusu/auto-trading-support-tools#スマホからの日常確認-doctorsh--snapsh) を参照
+* 詳しくは [仕様の詳細の「スマホからの日常確認 (doctor.sh / snap.sh)」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/REFERENCE.md#スマホからの日常確認-doctorsh--snapsh) を参照
 
 
 ## 通知を受けたときに最初にすること

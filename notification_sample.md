@@ -20,7 +20,7 @@ MetaTrader のプロセス停止・モニタリングデータの停止・ティ
 【tradevm】【継続中 12 時間】MetaTraderプロセスが動作していません: land-fx
 ```
 * 値動き・スプレッド・Ping の異常は再通知しません
-* 間隔は `~/.atst/config` の `ATST_ALERT_REMIND_MINUTES` で変えられます(`""` で再通知しない)。詳しくは [README の「毎分の監視 (check_all.sh) の動き」](https://github.com/terukusu/auto-trading-support-tools#毎分の監視-check_allsh-の動き)
+* 間隔は `~/.atst/config` の `ATST_ALERT_REMIND_MINUTES` で変えられます(`""` で再通知しない)。詳しくは [仕様の詳細の「毎分の監視 (check_all.sh) の動き」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/REFERENCE.md#毎分の監視-check_allsh-の動き)
 * 確認と復旧の手順は、同じ文面の【発生】と同じ節を見ます
 
 

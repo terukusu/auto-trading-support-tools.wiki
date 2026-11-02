@@ -7,10 +7,10 @@ VPS の内側でいくら監視していても、VPS そのものやネットワ
 ここでは「ハートビート」という方式を使います。
 
 * VPS が 1 分ごとに外部の監視サービスへ「生きています」とアクセスする(`heartbeat.sh`。`check_all.sh` が毎分の監視の最後に実行する)
-* アクセスが一定時間途絶えたら、監視サービスがメールなどで通知する
-* さらに、VPS の監視が異常(MetaTrader の停止、監視 EA の停止、ティック途絶、取引できない状態、LINE の送信失敗の連続など)を検知している間は、「生きています」の代わりに「異常です」(URL の末尾に `/fail` を付けたアクセス)を送る。監視サービスはこれもすぐに通知する
+* アクセスが一定時間途絶えたら、監視サービスが LINE に通知する
+* さらに、VPS の監視が異常(MetaTrader の停止、監視 EA の停止、ティック途絶、取引できない状態、LINE の送信失敗の連続など)を検知している間は、「生きています」の代わりに「異常です」(URL の末尾に `/fail` を付けたアクセス)を送る。監視サービスはこれもすぐに LINE に通知する
 
-VPS の停止・ネットワークの停止に加えて、cron(定期実行)が止まった場合や、LINE の通知が届かない状況での異常も、LINE とは別の経路で知ることができます。どの VPS でも使えます。
+VPS の停止・ネットワークの停止に加えて、cron(定期実行)が止まった場合や、VPS からの LINE の通知が届かない状況での異常も知ることができます。通知は VPS を通らず、監視サービスから直接、いつもの LINE 公式アカウントに届きます。どの VPS でも使えます。
 推奨(必須ではありません)ですが、自動売買のサーバーでは設定しておくことを強くおすすめします。
 
 ここでは無料で使える [Healthchecks.io](https://healthchecks.io/) を例にします(無料プランで 20 個まで監視できる)。
@@ -33,8 +33,39 @@ VPS の停止・ネットワークの停止に加えて、cron(定期実行)が�
 3. 表示される Ping URL(`https://hc-ping.com/` で始まる URL)をコピーする
     * この URL を知っている人は誰でも「生きている」と送れてしまうので、人に見せない
 
-4. 通知先を確認する。初期状態で登録したメールアドレスに通知が届く
-    * 他の通知と同じく LINE で受け取りたい場合は、下の「LINE で通知を受け取る」を設定する
+4. 通知先を LINE にする(次の「通知先を LINE にする」)
+
+### 通知先を LINE にする
+Healthchecks.io の Webhook 機能を使い、異常時に LINE Messaging API を直接呼び出します。auto-trading-support-tools の他の通知と同じ公式アカウントから届くので、通知はすべて LINE で受け取れます。
+
+準備: 「[LINE への通知設定(LINE 側)](create_line_token)」で用意したチャネルアクセストークンとユーザー ID。
+
+1. Healthchecks.io の「Integrations」で「Webhook」を追加する
+
+2. 「Execute when a check goes **down**」の欄を次のように設定する
+    * Method: `POST`
+    * URL: `https://api.line.me/v2/bot/message/push`
+    * Request Body:
+    ```
+    {"to":"<あなたのユーザー ID>","messages":[{"type":"text","text":"【発生】外形監視: $NAME からの生存通知が途絶えたか、監視が異常を検知しています。VPS にログインして doctor.sh を実行してください。"}]}
+    ```
+    * Request Headers:
+    ```
+    Authorization: Bearer <チャネルアクセストークン>
+    Content-Type: application/json
+    ```
+
+3. 「Execute when a check goes **up**」の欄も同じ Method・URL・Headers にし、Request Body の文面だけ変える
+    ```
+    {"to":"<あなたのユーザー ID>","messages":[{"type":"text","text":"【復帰】外形監視: $NAME からの生存通知が正常に戻りました。"}]}
+    ```
+
+4. 保存し、監視(Check)の通知先としてこの Webhook が有効になっていることを確認する
+
+※ `$NAME` は監視(Check)の名前に置き換わる。名前に `"` を使わないこと。
+※ この方法ではチャネルアクセストークンを Healthchecks.io に預けることになる。
+※ この通知も LINE の月 200 通に数えられる(停止と復帰で 2 通)。
+※ Healthchecks.io に登録したメールアドレスにも、初期状態で同じ通知が届く。LINE の送信枠を使い切ったときなどの予備になるので、そのままにしておいてかまわない。
 
 ### VPS からハートビートを送る
 1. VPS へ SSH ログインし、`setup_heartbeat.sh` を実行して、コピーした Ping URL を貼り付けてエンターキーを押下する
@@ -79,42 +110,11 @@ $ ~/auto-trading-support-tools-master/doctor.sh
 * **生存通知が途絶えた**: VPS の停止・ネットワークの停止・cron の停止のどれか。VPS からの LINE は届かず、EA も動いていない前提で対処します
 * **「異常です」(`/fail`)が届いた**: VPS は生きていて、監視が異常を検知しています。LINE が届いていなくても、何かが起きています。`/fail` の本文には、発生中の異常の名前(`PROCESS_...` など)だけが入ります(建玉・口座などの情報は入りません)
 
-値動き・スプレッド・Ping の異常は `/fail` になりません(LINE の通知だけです)。どの異常が `/fail` になるかの一覧は [README の「毎分の監視 (check_all.sh) の動き」](https://github.com/terukusu/auto-trading-support-tools#毎分の監視-check_allsh-の動き) を、通知を受けたときの確認と復旧の手順は [運用手順(RUNBOOK)の HEARTBEAT の節](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/RUNBOOK.md#key-heartbeat) を参照してください。
+値動き・スプレッド・Ping の異常は `/fail` になりません(LINE の通知だけです)。どの異常が `/fail` になるかの一覧は [仕様の詳細の「毎分の監視 (check_all.sh) の動き」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/REFERENCE.md#毎分の監視-check_allsh-の動き) を、通知を受けたときの確認と復旧の手順は [運用手順(RUNBOOK)の HEARTBEAT の節](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/RUNBOOK.md#key-heartbeat) を参照してください。
 
-
-### LINE で通知を受け取る(推奨)
-Healthchecks.io の Webhook 機能を使い、異常時に LINE Messaging API を直接呼び出します。auto-trading-support-tools の他の通知と同じ公式アカウントから届きます。
-
-準備: 「[LINE への通知設定(LINE 側)](create_line_token)」で用意したチャネルアクセストークンとユーザー ID。
-
-1. Healthchecks.io の「Integrations」で「Webhook」を追加する
-
-2. 「Execute when a check goes **down**」の欄を次のように設定する
-    * Method: `POST`
-    * URL: `https://api.line.me/v2/bot/message/push`
-    * Request Body:
-    ```
-    {"to":"<あなたのユーザー ID>","messages":[{"type":"text","text":"【発生】外形監視: $NAME からの生存通知が途絶えたか、監視が異常を検知しています。VPS にログインして doctor.sh を実行してください。"}]}
-    ```
-    * Request Headers:
-    ```
-    Authorization: Bearer <チャネルアクセストークン>
-    Content-Type: application/json
-    ```
-
-3. 「Execute when a check goes **up**」の欄も同じ Method・URL・Headers にし、Request Body の文面だけ変える
-    ```
-    {"to":"<あなたのユーザー ID>","messages":[{"type":"text","text":"【復帰】外形監視: $NAME からの生存通知が正常に戻りました。"}]}
-    ```
-
-4. 保存し、監視(Check)の通知先としてこの Webhook が有効になっていることを確認する
-
-※ `$NAME` は監視(Check)の名前に置き換わる。名前に `"` を使わないこと。
-※ この方法ではチャネルアクセストークンを Healthchecks.io に預けることになる。
-※ この通知も LINE の月 200 通に数えられる(停止と復帰で 2 通)。
 
 ### 通知のテスト(任意)
-ハートビートの送信を一時的に止め、Period + Grace Time(上の設定なら 4 分程度)待つとメール(LINE を設定した場合は LINE にも)が届きます。確認したら元に戻してください。元に戻ると「up」に戻った通知も届きます。
+ハートビートの送信を一時的に止め、Period + Grace Time(上の設定なら 4 分程度)待つと LINE に通知が届きます。確認したら元に戻してください。元に戻ると「up」に戻った通知も届きます。
 
 1. URL のファイルの名前を一時的に変えて、送信を止める
 ```

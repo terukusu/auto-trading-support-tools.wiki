@@ -53,20 +53,24 @@ $ ~/auto-trading-support-tools-master/mtctl.sh start "Land Prime"
 * ツールバーの「自動売買」(MT5 は「アルゴ取引」)は許可(緑)にしておく
 * 手で `start` するときは、`ATST_TARGETS` に書いたのと同じ名前を使ってください
 * 載らないときは、起動から数分で「自動配置 (ATST_AUTO_ATTACH_EA=1) が有効ですが、… モニタリングデータが出ていません」と LINE に届きます。`doctor.sh` の `auto_attach` の行で原因を確かめられます
-* 仕組み・戻し方・実機での確認状況は [README の「監視 EA の自動配置」](https://github.com/terukusu/auto-trading-support-tools#監視-ea-の自動配置-atst_auto_attach_ea試験導入) を参照
+* 仕組み・戻し方・実機での確認状況は [仕様の詳細の「監視 EA の自動配置」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/REFERENCE.md#監視-ea-の自動配置-atst_auto_attach_ea試験導入) を参照
 
 #### 方法 B: VNC で手作業で載せる
-1. MetaTrader の左上の「気配値表示」から通貨ペアを右クリック→「チャートを表示」を選んで、もう一つチャートを表示する。
+1. MetaTrader の左上の「気配値表示」から通貨ペアを右クリック→「チャート表示」を選んで、もう一つチャートを表示する。
     * EA は 1 つのチャートに 1 つしか設定できないので、売買用の EA とは別のチャートを使う
     * 時間足は何でもよい。TerminalMonitoring は時間足に関係なく 15 秒ごとにデータを書き出す
     * 通貨ペアは、売買している通貨ペアにするのがオススメ。スプレッドと値動きの監視は、このチャートの通貨ペアの価格を見ているため。ティック途絶の監視のため、ティックの少ない銘柄は避ける
 
 
-2. MetaTrader の左中段の「ナビゲーター」→ 「エキスパートアドバイザー」を右クリック →「更新」を選ぶ
+2. MetaTrader の左中段の「ナビゲーター」→ 「エキスパートアドバイザ」を右クリック →「更新」を選ぶ  
+<img src="./images/tm_1.png" width="640px">
 
 
-3. 「エキスパートアドバイザー」から「TerminalMonitoring」を右クリック→「チャートに表示」を選ぶ。
-設定ダイアログが表示されるが、今は何も設定しなくてOK。
+3. 「エキスパートアドバイザ」の中に「TerminalMonitoring」が現れるので、右クリック→「チャートに表示」を選ぶ(見えないときはナビゲーターを下にスクロールする)  
+<img src="./images/tm_2.png" width="640px">
+
+設定ダイアログが表示されるが、今は何も設定せずに「OK」。  
+<img src="./images/tm_3.png" width="640px">
 
 
 4. これで「1.」で表示したチャートに TerminalMonitoring が設定され、データファイルにモニタリングデータを書き出している状態。
@@ -75,7 +79,9 @@ $ ~/auto-trading-support-tools-master/mtctl.sh start "Land Prime"
     * この設定をしていないと、LINE に「モニタリングデータがありません。TerminalMonitoring EA がチャートに設定されていない可能性が有ります。」と通知され続ける。設定すると「モニタリングデータの更新が再開しました」と届く
 
 
-<img src="./images/monitoring2.png" width="380px">  
+<img src="./images/tm_4.png" width="640px">  
+
+* チャートの右上に「TerminalMonitoring」と笑顔のマークが出ていれば OK
 
 
 ### 書き出されていることを確認する
@@ -118,7 +124,7 @@ $ ~/auto-trading-support-tools-master/doctor.sh
 * check_trade_ready.sh ← 取引できない状態。`~/.atst/config` の `ATST_TRADE_READY_THRESHOLD` 秒の間ずっと、ブローカーへの接続・「自動売買」ボタン・口座の取引許可のどれかが不良だと、理由を付けて通知
 * check_margin.sh ← 証拠金維持率の低下。`~/.atst/config` の `ATST_THRESHOLD_MARGIN_LOWER`(既定 200)% 未満で通知し、`ATST_THRESHOLD_MARGIN_UPPER`(既定 300)% 以上で復帰
 
-ティック途絶と取引できない状態は、週末(UTC の金曜 20:00〜月曜 00:00)と MetaTrader の再開直後は判定しません。判定の細かい条件と設定は [README の「毎分の監視 (check_all.sh) の動き」](https://github.com/terukusu/auto-trading-support-tools#毎分の監視-check_allsh-の動き) を参照してください。
+ティック途絶と取引できない状態は、週末(UTC の金曜 20:00〜月曜 00:00)と MetaTrader の再開直後は判定しません。判定の細かい条件と設定は [仕様の詳細の「毎分の監視 (check_all.sh) の動き」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/REFERENCE.md#毎分の監視-check_allsh-の動き) を参照してください。
 
 同じ回に起きた異常・復帰の通知は 1 通にまとめて送るため、通知が数十秒ほど遅れることがあります。ポジションの新規・決済(約定)の通知はまとめず、すぐに届きます。
 

@@ -41,7 +41,7 @@ VNC Server is running at DISPLAY :1, pid=21696
 Mac なら画面右上の「虫めがねアイコン」→「画面共有.app」と入力し画面共有を起動。 Winなら[VNC Viewer](https://www.realvnc.com/en/connect/download/viewer/)をインストールしてそれを起動。
 <img src="./images/remote1.png" width="480px">  
 
-* もしくは Mac の Fainder のメニューバーから 「移動」 → 「サーバーへ接続」 で、 `vnc://localhost:5901` と入力する
+* もしくは Mac の Finder のメニューバーから 「移動」 → 「サーバーへ接続」 で、 `vnc://localhost:5901` と入力する
 * もしくは [VNC Viewer](https://www.realvnc.com/en/connect/download/viewer/)をインストールしてそれを起動
     * VNCViewer は Mac 版も有り。画面共有.appより使いやすい
 
@@ -58,9 +58,11 @@ Mac なら画面右上の「虫めがねアイコン」→「画面共有.app」
 
 
 接続がうまくいけばこのようにVMインスタンスの画面が表示される。  
-<img src="./images/remote27.png" width="480px">
+<img src="./images/mt_install_1.png" width="640px">
 
-今回は「[自動売買に必要なものをインストール](install_misc)」の手順で起動されたMT4のインストーラが表示されている。
+今回は「[自動売買に必要なものをインストール](install_misc)」の手順で起動された MT4 のインストーラが表示されている。
+
+* 画面は 1024×640 です。窓の枠(タイトルバー)は付きません。MT4 は画面いっぱいに表示されるので、窓を動かす必要はありません
 
 
 ※ 切断するときはこの画面共有.app(or VNC Viewer)のウィンドウを閉じればOK。
