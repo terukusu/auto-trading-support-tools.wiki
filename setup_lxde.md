@@ -6,7 +6,7 @@ VMにちょっとリッチなデスクトップ環境である[LXDE](https://ja.
 ## 前提
 MT4のインストールや各種設定はすでに完了している前提です。
 
-※ このページは 2019 年に書いたもので、2026 年の版では確かめていません。auto-trading-support-tools は 2026 年 11 月からウィンドウマネージャーを使わない構成にしました(以前の wm2 の下では MetaTrader が固まることがあったため)。LXDE や Openbox の下で MetaTrader が固まらないかは未確認です。
+※ このページは 2019 年に書いたもので、2026 年の版では確かめていません。auto-trading-support-tools は 2026 年 11 月からウィンドウマネージャーに IceWM を使っています(以前の wm2 の下では MetaTrader が固まることがあったため)。IceWM でも窓の移動・大きさの変更・切り替えができるので、LXDE を入れる必要はあまりありません。LXDE や Openbox の下で MetaTrader が固まらないかは未確認です。
 
 ## 手順
 ### lxde をVMインスタンスにインストールする
@@ -93,7 +93,7 @@ $  sudo reboot
 
 
 
-### ATST 標準(ウィンドウマネージャーなし)に戻す
+### ATST 標準(IceWM)に戻す
 `~/.vnc/xstartup` を auto-trading-support-tools の雛形で置き換えて、再起動する
 ```
 $ cp ~/auto-trading-support-tools-master/templates/xstartup ~/.vnc/xstartup

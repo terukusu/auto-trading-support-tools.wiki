@@ -126,11 +126,7 @@ $ ~/auto-trading-support-tools-master/mtctl.sh start "Land Prime"
 
 
 ### うまくいかないとき
-* **MT4 の画面が固まって、クリックしても何も変わらない**: 古い版の auto-trading-support-tools で入れた環境では、画面の部品(ウィンドウマネージャー wm2)が原因で MT4 が固まることがあります。SSH ログインしたターミナルで次を実行すると、MT4 を動かしたまま直ります(MT4 の窓の枠が消えます)。
-```
-$ sed -i 's/^x-window-manager &$/# &/' ~/.vnc/xstartup
-$ pkill -u "$USER" -f '^x-window-manager$'
-```
+* **MT4 の画面が固まって、クリックしても何も変わらない**: 古い版(v1.7.0 より前)の auto-trading-support-tools で入れた環境では、画面の部品(ウィンドウマネージャー wm2)が原因で MT4 が固まることがあります。「[自動売買に必要なものをインストール](install_misc)」のインストールをもう一度実行すると、軽い IceWM に切り替わって直ります(MetaTrader を止めてから実行します)。MT4 を動かしたまま直す手順は [運用手順(RUNBOOK)の「MT の固まりの切り分け」](https://github.com/terukusu/auto-trading-support-tools/blob/master/docs/RUNBOOK.md#mt-の固まりの切り分け) にあります。
 * **「次へ」が押せない**: 上の「デモ口座を作る」の 3. の、国番号とニュースレターのチェックを確かめてください
 
 
